@@ -1,0 +1,324 @@
+// VeriDino – viste. Funzioni pure che restituiscono HTML.
+// Nessun testo scritto qui: ogni stringa visibile arriva da contenuti.js.
+
+import { C, t, dataIt, REGISTRO_MINISTERO } from './contenuti.js';
+
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const paragrafi = (lista) => lista.map((p) => `<p>${esc(p)}</p>`).join('');
+
+export const scenarioPerId = (id) => C.scenari.find((s) => s.id === id);
+
+function ascolta(prefs) {
+  if (prefs.audio !== 'si') return '';
+  return `<button type="button" class="secondario ascolta" data-azione="ascolta" aria-pressed="false">${esc(C.nav.ascolta)}</button>`;
+}
+
+export function intestazione() {
+  return `
+  <a class="salta" href="#contenuto">${esc(C.app.saltaAlContenuto)}</a>
+  <header class="testata">
+    <a class="marchio" href="#/">${esc(C.app.nome)}</a>
+    <nav aria-label="${esc(C.nav.navigazione)}">
+      <a href="#/">${esc(C.nav.inizio)}</a>
+      <a href="#/preferenze"><img src="img/gesto-lettura.svg" alt="" aria-hidden="true" class="icona-piccola">${esc(C.nav.impostazioni)}</a>
+    </nav>
+  </header>`;
+}
+
+export function disclaimer() {
+  return `<aside class="avvisi" aria-labelledby="avvisi-titolo">
+    <h2 id="avvisi-titolo">${esc(C.disclaimerTitolo)}</h2>
+    <ul>${C.disclaimer.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>
+  </aside>`;
+}
+
+function gesti() {
+  return `<ol class="gesti">${C.gesti.map((g) => `
+    <li><img src="${esc(g.icona)}" alt="" aria-hidden="true"><div><strong>${esc(g.titolo)}</strong><span>${esc(g.testo)}</span></div></li>`).join('')}
+  </ol><p class="chiusura">${esc(C.gestiChiusura)}</p>`;
+}
+
+/* ---------- Primo accesso e inizio ---------- */
+
+export function benvenuto() {
+  const b = C.benvenuto;
+  return { titolo: b.titolo, html: `
+    <img class="mascotte" src="img/mascotte-logo.webp" alt="${esc(C.app.altLogo)}" width="240" height="240">
+    <h1 tabindex="-1">${esc(b.titolo)}</h1>
+    ${paragrafi(b.testo)}
+    ${azioniPrincipali()}
+    <section class="invito">
+      <h2>${esc(b.invito)}</h2>
+      <div class="pari">
+        <a class="bottone" href="#/preferenze/1" data-azione="primo-accesso">${esc(b.configura)}</a>
+        <a class="bottone" href="#/" data-azione="salta">${esc(b.salta)}</a>
+      </div>
+    </section>` };
+}
+
+function azioniPrincipali(tutte = false) {
+  const a = C.home.azioni;
+  const voci = [['verifica', '#/verifica'], ['impara', '#/impara']];
+  if (tutte) voci.push(['patto', '#/patto'], ['carta', '#/carta']);
+  voci.push(['impostazioni', '#/preferenze']);
+  return `<ul class="azioni">${voci.map(([k, h]) => `
+    <li><a class="scheda" href="${h}" data-azione="primo-accesso"><strong>${esc(a[k].titolo)}</strong><span>${esc(a[k].testo)}</span></a></li>`).join('')}
+  </ul>`;
+}
+
+export function home(elenco, prefs, stato) {
+  return scudo(elenco, prefs, stato, { altri: true });
+}
+
+/* ---------- Preferenze ---------- */
+
+const VOCI_PREF = ['testo', 'contrasto', 'movimento', 'audio'];
+
+function gruppoPreferenza(chiave, prefs) {
+  const v = C.preferenze.voci[chiave];
+  return `<fieldset class="scelta">
+    <legend>${esc(v.titolo)}</legend>
+    ${v.aiuto ? `<p class="aiuto">${esc(v.aiuto)}</p>` : ''}
+    ${Object.entries(v.opzioni).map(([val, etichetta]) => `
+      <label class="opzione"><input type="radio" name="${chiave}" value="${val}" data-pref="${chiave}" ${prefs[chiave] === val ? 'checked' : ''}> ${esc(etichetta)}</label>`).join('')}
+  </fieldset>`;
+}
+
+/** Primo accesso: una scelta per schermata, con anteprima. */
+export function preferenzaPasso(n, prefs) {
+  const chiave = VOCI_PREF[n - 1];
+  const p = C.preferenze;
+  const indietro = n === 1 ? '#/' : `#/preferenze/${n - 1}`;
+  const avanti = n === VOCI_PREF.length ? '#/preferenze/riepilogo' : `#/preferenze/${n + 1}`;
+  return { titolo: p.voci[chiave].titolo, html: `
+    <p class="passo">${esc(t(p.passo, { n, tot: VOCI_PREF.length }))}</p>
+    <h1 tabindex="-1">${esc(p.voci[chiave].titolo)}</h1>
+    ${gruppoPreferenza(chiave, prefs)}
+    <p class="anteprima">${esc(p.anteprima)}</p>
+    <div class="navigazione-passi">
+      <a class="bottone secondario" href="${indietro}">${esc(C.nav.indietro)}</a>
+      <a class="bottone" href="${avanti}">${esc(C.nav.continua)}</a>
+    </div>` };
+}
+
+export function preferenzaRiepilogo(prefs) {
+  const p = C.preferenze;
+  return { titolo: p.riepilogoTitolo, html: `
+    <h1 tabindex="-1">${esc(p.riepilogoTitolo)}</h1>
+    <dl class="riepilogo">${VOCI_PREF.map((k, i) => `
+      <div><dt>${esc(p.voci[k].titolo)}</dt><dd>${esc(p.voci[k].opzioni[prefs[k]])} <a href="#/preferenze/${i + 1}">${esc(p.cambia)}</a></dd></div>`).join('')}
+    </dl>
+    <p>${esc(p.locale)}</p>
+    <a class="bottone" href="#/" data-azione="conferma-preferenze">${esc(p.conferma)}</a>` };
+}
+
+/** Pagina impostazioni sempre raggiungibile: tutte le scelte insieme, salvate subito. */
+export function impostazioni(prefs, messaggio = '') {
+  const p = C.preferenze;
+  return { titolo: p.titolo, html: `
+    <h1 tabindex="-1">${esc(p.titolo)}</h1>
+    <p>${esc(p.intro)}</p>
+    ${VOCI_PREF.map((k) => gruppoPreferenza(k, prefs)).join('')}
+    <p class="anteprima">${esc(p.anteprima)}</p>
+    <p>${esc(p.locale)}</p>
+    <p role="status" class="stato">${esc(messaggio)}</p>
+    <button type="button" class="secondario" data-azione="cancella">${esc(p.cancella)}</button>` };
+}
+
+/* ---------- Scudo ---------- */
+
+function datiElenco(elenco, id) {
+  const s = C.scudo;
+  return `<section class="dati" aria-labelledby="${id}">
+      <h2 id="${id}">${esc(s.datiTitolo)}</h2>
+      <ul>
+        <li>${esc(t(s.fonte, { fonte: elenco.fonte }))}</li>
+        <li>${esc(t(s.data, { data: dataIt(elenco.data) }))}</li>
+        <li>${esc(s.copertura[elenco.copertura] ?? s.copertura.parziale)}</li>
+      </ul>
+    </section>`;
+}
+
+const linkRegistro = (testo, classe = '') =>
+  `<a${classe ? ` class="${classe}"` : ''} href="${REGISTRO_MINISTERO}" target="_blank" rel="noopener">${esc(testo)}</a>`;
+
+/** Schermata del controllo: modulo (con eventuale errore vicino al campo) oppure esito. */
+export function scudo(elenco, prefs, { esito = null, errore = '', valore = '' } = {}, { altri = false } = {}) {
+  const s = C.scudo;
+  if (!elenco) {
+    return { titolo: s.titolo, html: `<h1 tabindex="-1">${esc(s.titolo)}</h1>
+      <p class="errore" role="alert">${esc(s.erroreDati)}</p><p>${linkRegistro(s.registroLink)}</p>` };
+  }
+  if (esito) return { titolo: s.esitoTitolo, html: esitoScudo(esito, prefs) };
+
+  const a = C.home.azioni;
+  const percorsi = altri ? `<section aria-labelledby="altri-titolo">
+      <h2 id="altri-titolo">${esc(s.altrePercorsi)}</h2>
+      <ul class="altri">${[['impara', '#/impara'], ['patto', '#/patto'], ['carta', '#/carta'], ['impostazioni', '#/preferenze']]
+        .map(([k, h]) => `<li><a href="${h}">${esc(a[k].titolo)}</a></li>`).join('')}</ul>
+    </section>` : '';
+
+  return { titolo: s.titolo, html: `
+    <h1 tabindex="-1">${esc(s.titolo)}</h1>
+    <p>${esc(s.istruzione)}</p>
+    <p>${esc(s.limite)}</p>
+    <form class="modulo" data-azione="verifica" novalidate>
+      <label for="link">${esc(s.etichetta)}</label>
+      <input id="link" name="link" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"
+        ${errore ? 'aria-invalid="true" aria-describedby="link-errore"' : ''} value="${esc(valore)}">
+      ${errore ? `<p id="link-errore" class="errore">${esc(errore)}</p>` : ''}
+      ${datiElenco(elenco, 'dati-titolo')}
+      <button type="submit">${esc(s.bottone)}</button>
+    </form>
+    ${percorsi}` };
+}
+
+/** Esito: solo per "risulta", "non-risulta", "non-verificabile". Ordine fissato dal workflow. */
+export function esitoScudo(e, prefs = { audio: 'no' }) {
+  const s = C.scudo;
+  const fisso = t(C.esiti[e.stato], { data: dataIt(e.data) });
+  // Nel testo di non verificabilità la frase d'azione è il link al registro istituzionale.
+  const testo = e.stato === 'non-verificabile'
+    ? esc(fisso).replace(esc(s.registro), linkRegistro(s.registro))
+    : esc(fisso);
+  const posa = e.stato === 'non-verificabile' ? 'non-verificabile' : 'elenco';
+  return `<section class="esito" data-leggi aria-labelledby="esito-titolo" tabindex="-1">
+    <h1 id="esito-titolo">${esc(s.esitoTitolo)}</h1>
+    <img class="mascotte piccola" src="img/mascotte-${posa}.webp" alt="" width="140" height="140">
+    <p class="esito-testo">${testo}</p>
+    <p>${esc(s.dominioControllato)} <span class="indirizzo">${esc(e.host)}</span></p>
+    ${datiElenco(e, 'esito-dati')}
+    ${disclaimer()}
+    ${ascolta(prefs)}
+    <button type="button" data-azione="nuova-verifica">${esc(s.nuova)}</button>
+  </section>`;
+}
+
+/* ---------- Allenamento ---------- */
+
+function scenarioCornice(sc, selezionati, rivelato) {
+  const a = C.allenamento;
+  const parti = sc.parti.map((p) => {
+    const sel = selezionati.has(p.id);
+    if (rivelato) {
+      const classe = p.indizio ? (sel ? 'trovato' : 'sfuggito') : 'neutro';
+      return `<li class="parte ${classe}"><span>${esc(p.testo)}</span></li>`;
+    }
+    return `<li><button type="button" class="parte" data-azione="segna" data-parte="${esc(p.id)}" aria-pressed="${sel}">
+      <span>${esc(p.testo)}</span>${sel ? `<span class="segno">${esc(a.segnato)}</span>` : ''}</button></li>`;
+  }).join('');
+  return `<figure class="simulato tipo-${esc(sc.tipo)}">
+    <figcaption class="etichetta-simulato">${esc(a.etichetta)}</figcaption>
+    <ul class="parti">${parti}</ul>
+  </figure>`;
+}
+
+export function imparaElenco() {
+  const a = C.allenamento;
+  return { titolo: a.impara.titolo, html: `
+    <h1 tabindex="-1">${esc(a.impara.titolo)}</h1>
+    <p>${esc(a.impara.intro)}</p>
+    <ul class="azioni">${C.scenari.map((s) => `
+      <li><a class="scheda" href="#/impara/${esc(s.id)}"><strong>${esc(s.titolo)}</strong></a></li>`).join('')}
+    </ul>` };
+}
+
+/** Una prova: ricerca degli indizi oppure (rivelato) la lezione. */
+export function prova(sc, selezionati, prefs, { rivelato = false, n = null, tot = null, avanti = null, fine = false } = {}) {
+  const a = C.allenamento;
+  const intestazioneProva = n ? `<p class="passo">${esc(t(a.prova, { n, tot }))}</p>` : '';
+  if (!rivelato) {
+    return { titolo: sc.titolo, html: `
+      ${intestazioneProva}
+      <h1 tabindex="-1">${esc(sc.titolo)}</h1>
+      <p>${esc(a.istruzione)}</p>
+      ${scenarioCornice(sc, selezionati, false)}
+      <button type="button" data-azione="finito">${esc(a.finito)}</button>` };
+  }
+  const L = a.lezione;
+  const gesto = C.gesti.find((g) => g.id === sc.gesto);
+  const lista = sc.parti.map((p) => {
+    const titolo = p.indizio ? (selezionati.has(p.id) ? L.trovato : L.sfuggito) : L.ok;
+    return `<li class="${p.indizio ? 'indizio' : 'neutro'}"><strong>${esc(titolo)}:</strong> ${esc(p.testo)}<br>${esc(p.spiegazione)}</li>`;
+  }).join('');
+  const prossimo = avanti
+    ? `<a class="bottone" href="${avanti}">${esc(fine ? L.fine : L.prossima)}</a>`
+    : `<a class="bottone" href="#/impara">${esc(L.altro)}</a>`;
+  return { titolo: L.titolo, html: `
+    ${intestazioneProva}
+    <h1 tabindex="-1">${esc(L.titolo)}</h1>
+    <section data-leggi>
+      <img class="mascotte piccola" src="img/mascotte-spiega.webp" alt="${esc(L.altMascotte)}" width="140" height="140">
+      ${scenarioCornice(sc, selezionati, true)}
+      <ul class="lezione-lista">${lista}</ul>
+      <p class="lezione">${esc(sc.lezione)}</p>
+      <h2>${esc(L.gesto)}</h2>
+      <p class="gesto"><img src="${esc(gesto.icona)}" alt="" aria-hidden="true"> ${esc(gesto.titolo)}</p>
+    </section>
+    ${ascolta(prefs)}
+    ${prossimo}` };
+}
+
+export function patto({ scelti = [], link = '', errore = '', messaggio = '' } = {}) {
+  const P = C.allenamento.patto;
+  const corpo = link ? `
+    <h2>${esc(P.linkTitolo)}</h2>
+    <label for="link-allena">${esc(P.linkEtichetta)}</label>
+    <input id="link-allena" type="text" readonly value="${esc(link)}">
+    <button type="button" data-azione="condividi" data-testo="${esc(P.messaggio)}" data-link="${esc(link)}">${esc(P.condividi)}</button>
+    <p role="status" class="stato">${esc(messaggio)}</p>` : `
+    <form class="modulo" data-azione="crea-patto" novalidate>
+      <fieldset class="scelta" ${errore ? 'aria-describedby="patto-errore"' : ''}>
+        <legend>${esc(P.legenda)}</legend>
+        ${C.scenari.map((s) => `<label class="opzione"><input type="checkbox" name="scenario" value="${esc(s.id)}" ${scelti.includes(s.id) ? 'checked' : ''}> ${esc(s.titolo)}</label>`).join('')}
+      </fieldset>
+      <p role="status" class="stato" id="patto-contatore">${esc(t(P.contatore, { n: scelti.length }))}</p>
+      ${errore ? `<p id="patto-errore" class="errore" role="alert">${esc(errore)}</p>` : ''}
+      <button type="submit">${esc(P.crea)}</button>
+    </form>`;
+  return { titolo: P.titolo, html: `<h1 tabindex="-1">${esc(P.titolo)}</h1>${paragrafi(P.intro)}${corpo}` };
+}
+
+export function allenaInizio(ids, base) {
+  const I = C.allenamento.inizio;
+  return { titolo: I.titolo, html: `
+    <img class="mascotte piccola" src="img/mascotte-spiega.webp" alt="" width="140" height="140">
+    <h1 tabindex="-1">${esc(I.titolo)}</h1>
+    <p class="etichetta-simulato">${esc(C.allenamento.etichetta)}</p>
+    ${paragrafi(I.testo.map((p) => t(p, { tot: ids.length })))}
+    <a class="bottone" href="${base}/1">${esc(I.via)}</a>` };
+}
+
+export function allenaFine(dati, messaggio = '') {
+  const F = C.allenamento.fine;
+  const [p1, , p3] = dati.prove ?? [];
+  const misura = p1 && p3 ? `<p>${esc(t(F.misura, { a: p1.trovati, ta: p1.totali, b: p3.trovati, tb: p3.totali }))}</p>` : '';
+  return { titolo: F.titolo, html: `
+    <img class="mascotte" src="img/mascotte-logo.webp" alt="" width="200" height="200">
+    <h1 tabindex="-1">${esc(F.titolo)}</h1>
+    <p>${esc(F.testo)}</p>
+    ${misura}
+    ${gesti()}
+    <button type="button" data-azione="condividi" data-testo="${esc(F.messaggio)}" data-link="">${esc(F.avvisa)}</button>
+    <p role="status" class="stato">${esc(messaggio)}</p>` };
+}
+
+export function linkNonValido() {
+  return { titolo: C.allenamento.inizio.titolo, html: `<h1 tabindex="-1">${esc(C.allenamento.inizio.titolo)}</h1><p class="errore">${esc(C.allenamento.linkNonValido)}</p>` };
+}
+
+/* ---------- Carta stampabile ---------- */
+
+export function carta() {
+  const K = C.carta;
+  return { titolo: K.titolo, html: `
+    <article class="carta">
+      <h1 tabindex="-1">${esc(K.titolo)}</h1>
+      <p class="sottotitolo">${esc(K.sottotitolo)}</p>
+      ${gesti()}
+      ${disclaimer()}
+      <p class="fonti">${esc(C.fonti.voci[0])}</p>
+    </article>
+    <p class="non-stampa">${esc(K.istruzioni)}</p>
+    <button type="button" class="non-stampa" data-azione="stampa">${esc(C.nav.stampa)}</button>` };
+}

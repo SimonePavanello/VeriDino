@@ -11,6 +11,16 @@ VeriDino aiuta a riconoscere i canali di vendita online di medicinali autorizzat
 - AIFA Open Data (CC BY 4.0), se usati.
 - Tutti i siti e gli annunci delle demo sono **simulati** (domini `.example`).
 
+## Avvio e test
+Web app statica, senza dipendenze. Serve un server locale (i moduli JS non funzionano da `file://`), anche offline:
+
+```sh
+python3 -m http.server 8000   # poi apri http://localhost:8000
+npm test                      # test dello Scudo + test anti-regole
+```
+
+Struttura: `js/contenuti.js` (unico file dei testi), `js/scudo.js` (verifica deterministica), `js/viste.js` (HTML), `js/app.js` (percorsi ed eventi), `js/preferenze.js` (dati solo locali), `data/elenco.json` (elenco sintetico), `img/` (versioni leggere degli asset in `brand/`).
+
 ## Licenza
 [PolyForm Noncommercial 1.0.0](LICENSE). L'uso commerciale non è consentito.
 
