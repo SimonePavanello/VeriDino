@@ -287,13 +287,22 @@ export function aic(indice, prefs, { esito = null, errore = '' } = {}) {
 /** Esito AIC: testo fisso, fonte/data/copertura, 4 avvisi, una sola azione primaria. Il codice non è mostrato. */
 export function esitoAic(e, prefs = { audio: 'no' }) {
   const A = C.aic;
-  return `<section class="esito" data-leggi aria-labelledby="esito-titolo" tabindex="-1">
-    <h1 id="esito-titolo">${esc(A.esitoTitolo)}</h1>
-    <p class="esito-testo">${esc(C.esitiAic[e.stato])}</p>
-    ${e.stato === 'senza-ricetta' ? `<p><a href="#/verifica">${esc(A.verificaSito)}</a></p>` : ''}
-    ${datiAic(e, 'esito-dati')}
-    ${disclaimer()}
-    ${barraAzioni(prefs, `<button type="button" data-azione="nuova-aic">${esc(A.nuova)}</button>`)}
+  const g = C.guidaAic[e.stato];
+  const ok = e.stato === 'senza-ricetta';
+  // Stessa grammatica visiva del controllo sito: verde acqua / ambra, icone neutre, mai rosso o croci.
+  return `<section class="esito ${ok ? 'esito-risulta' : 'esito-non-verificabile'}" data-leggi aria-labelledby="esito-titolo" tabindex="-1">
+    <div class="esito-testa">
+      <h1 id="esito-titolo" class="visivamente-nascosto">${esc(A.esitoTitolo)}</h1>
+      <p class="guida"><img src="img/${ok ? 'esito-elenco' : 'esito-registro'}.svg" alt="" aria-hidden="true" width="48" height="48"><span><strong>${esc(g.titolo)}</strong><span>${esc(g.sotto)}</span></span></p>
+      <img class="mascotte-esito" src="img/mascotte-${ok ? 'elenco' : 'non-verificabile'}.webp" alt="" width="200" height="200">
+      <p class="esito-testo">${esc(C.esitiAic[e.stato])}</p>
+    </div>
+    <div class="esito-corpo">
+      ${ok ? `<p><a class="bottone secondario pieno" href="#/verifica">${esc(A.verificaSito)}</a></p>` : ''}
+      ${datiAic(e, 'esito-dati')}
+      ${disclaimer()}
+      ${barraAzioni(prefs, `<button type="button" data-azione="nuova-aic">${esc(A.nuova)}</button>`)}
+    </div>
   </section>`;
 }
 

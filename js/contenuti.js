@@ -204,6 +204,13 @@ export const C = {
     altMascotte: 'Dinosauro medico consulta un foglio su una cartelletta',
   },
 
+  // Titolo-guida sopra l'esito AIC: cosa fare, mai un giudizio sul medicinale.
+  guidaAic: {
+    'senza-ricetta': { titolo: 'Senza ricetta', sotto: 'Online solo da farmacie autorizzate.' },
+    ricetta: { titolo: 'Serve la ricetta', sotto: 'Online non si vende. Chiedi al medico.' },
+    'non-verificabile': { titolo: 'Fermati e chiedi al farmacista', sotto: 'Non lo troviamo nei dati AIFA.' },
+  },
+
   // Esiti fissi del controllo AIC. Non modificarli.
   esitiAic: {
     ricetta: 'richiede ricetta: non può essere venduto online',

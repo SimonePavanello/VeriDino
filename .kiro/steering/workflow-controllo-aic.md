@@ -78,7 +78,7 @@ Ogni schermata con un esito mostra per intero, con le formulazioni già presenti
 - Nel dubbio chiedi al farmacista o al medico
 - Emergenza: 112
 
-La mascotte mantiene una posa calma e neutra per tutti gli esiti. Non usa pollice su/giù, semafori, spunte o colori per comunicare l’esito. Le capsule sul dorso restano un tratto grafico del personaggio, non una rappresentazione del prodotto controllato.
+Stessa grammatica visiva del controllo sito (decisione del team, 1/12): verde acqua e posa con la cartelletta per «senza ricetta»; ambra e posa con il foglio per «richiede ricetta» e «non verificabile», con un titolo-guida breve preso dal file dei contenuti. Mai rosso, croci, spunte, pollici o semafori; il testo fisso resta sempre visibile e il colore non è mai l’unico segnale. Le capsule sul dorso restano un tratto grafico del personaggio, non una rappresentazione del prodotto controllato.
 
 ## Principio attivo
 
