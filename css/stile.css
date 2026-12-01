@@ -245,7 +245,12 @@ fieldset.scelta legend + * { clear: both; }
   font-weight: 800; text-align: left; line-height: 1.3; max-width: 100%; background: var(--superficie); border: 2px solid var(--bordo-controllo); border-radius: 18px;
   animation: entra 450ms ease-out 150ms both;
 }
-.guida img { width: 2.6rem; height: 2.6rem; flex: none; animation: icona 600ms cubic-bezier(.2,.8,.2,1.4) 350ms both; }
+.visivamente-nascosto { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.esito .guida { display: flex; width: 100%; margin: 0 0 .75rem; padding: .9rem 1rem; gap: .9rem; border-radius: 20px; }
+.guida strong { display: block; font-size: 1.45rem; line-height: 1.2; }
+.guida > span > span { display: block; font-weight: 600; color: var(--testo-2); font-size: .95rem; margin-top: .15rem; }
+.esito-testa .esito-testo { font-size: 1.05rem; font-weight: 700; color: var(--testo-2); }
+.guida img { width: 3.2rem; height: 3.2rem; flex: none; animation: icona 600ms cubic-bezier(.2,.8,.2,1.4) 350ms both; }
 @keyframes icona { from { opacity: 0; transform: scale(.6) rotate(-12deg); } to { opacity: 1; transform: none; } }
 html[data-contrasto="alto"] .guida { border-color: #000; }
 .mascotte-esito { display: block; width: 9.5rem; margin: 0 auto; animation: entra-mascotte 700ms cubic-bezier(.2,.8,.2,1.2) both, respira 4s ease-in-out 900ms 2; transform-origin: 50% 100%; }
@@ -429,3 +434,8 @@ html[data-contrasto="alto"] button.parte[aria-pressed="true"] .parte-stato::befo
   .carta, .gesti li { border: 2px solid #000; box-shadow: none; }
   .gesti img { background: none; }
 }
+
+/* Titolo-guida: parole intere, testo a tutta larghezza */
+.esito .guida { display: grid; grid-template-columns: auto 1fr; align-items: center; text-align: left; }
+.guida, .guida * { overflow-wrap: normal; word-break: normal; hyphens: manual; }
+.guida > span { min-width: 0; }

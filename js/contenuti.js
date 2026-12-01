@@ -136,9 +136,9 @@ export const C = {
   significato: {
     // Titolo-guida neutro sopra l'esito: dice dove guardare, non giudica il sito.
     guida: {
-      risulta: 'Trovato nell\'elenco consultato',
-      'non-risulta': 'Non trovato nell\'elenco nazionale consultato',
-      'non-verificabile': 'Da controllare sul registro del Ministero',
+      risulta: { titolo: 'È nell\'elenco', sotto: 'Fai comunque i 3 gesti qui sotto.' },
+      'non-risulta': { titolo: 'Fermati e chiedi al farmacista', sotto: 'Non è nell\'elenco nazionale.' },
+      'non-verificabile': { titolo: 'Fermati e chiedi al farmacista', sotto: 'Non lo troviamo nei dati che abbiamo.' },
     },
     titolo: 'Cosa vuol dire',
     risulta: 'L\'indirizzo che hai incollato è scritto nell\'elenco consultato. Non è una garanzia sul sito, sui prodotti o sull\'acquisto.',

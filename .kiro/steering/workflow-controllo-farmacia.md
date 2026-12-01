@@ -53,7 +53,7 @@ Le somiglianze tra domini simulati possono essere usate soltanto negli esercizi.
 
 ### 4. Schermata di risultato
 
-Mostrare in quest’ordine:
+In cima, un titolo-guida semplice e fisso per chi ha poca dimestichezza (decisione del team, 1/12): «È nell'elenco» oppure «Fermati e chiedi al farmacista», con una riga di spiegazione. Indica cosa fare, non giudica il sito. Poi mostrare in quest’ordine:
 
 1. il testo fisso corrispondente allo stato;
 2. il dominio normalizzato controllato, scritto come testo selezionabile;
