@@ -1,0 +1,11 @@
+{
+  "fonte": "Elenco di dimostrazione (dati sintetici, siti simulati)",
+  "data": "2026-12-01",
+  "copertura": "demo",
+  "domini": [
+    "https://www.farmacia-luna.example",
+    "http://parafarmacia-mare.example/",
+    "www.farmacia-collina.example",
+    "https://shop.farmacia-del-ponte.example/negozio"
+  ]
+}
