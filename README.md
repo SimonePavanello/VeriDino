@@ -24,6 +24,8 @@ Controllo AIC: `js/aic.js` legge solo `FORNITURA` tramite una tabella esplicita.
 Struttura: `js/contenuti.js` (unico file dei testi), `js/scudo.js` (verifica deterministica), `js/viste.js` (HTML), `js/app.js` (percorsi ed eventi), `js/preferenze.js` (dati solo locali), `data/elenco.json` (elenco sintetico), `img/` (versioni leggere degli asset in `brand/`).
 
 ## Video demo
+Guarda il video: https://youtu.be/VW9U8tBmizc · App online: https://simonepavanello.github.io/VeriDino/ · Presentazione: https://simonepavanello.github.io/VeriDino/presentazione/
+
 `video/veridino-demo.mp4` (68 s, 1920×1080), generato con [Remotion](https://www.remotion.dev) dalle schermate reali dell'app con siti simulati. Sorgenti in `video/src/`; per rigenerarlo: `cd video && npm install && npm run render`. Remotion è usato solo per produrre il video e non fa parte dell'app; è soggetto alla propria licenza (gratuita per singoli e piccoli team).
 
 ## Licenza
