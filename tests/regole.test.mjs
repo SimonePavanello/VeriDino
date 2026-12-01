@@ -89,6 +89,8 @@ test('i 4 disclaimer sono quelli previsti e compaiono in ogni esito e sulla cart
 
   const base2 = { ...base, fonte: 'Elenco sintetico', copertura: 'demo' };
   const esiti = ['risulta', 'non-risulta', 'non-verificabile'].map((stato) => V.esitoScudo({ ...base2, stato }));
+  const baseAic = { fonte: 'AIFA', data: '2026-12-01', copertura: 'aifa-completo', confezioni: 1 };
+  esiti.push(...['ricetta', 'senza-ricetta', 'non-verificabile'].map((stato) => V.esitoAic({ ...baseAic, stato })));
   for (const html of [...esiti, V.carta().html]) {
     for (const d of DISCLAIMER_ATTESI) assert.ok(html.includes(esc(d)), `manca "${d}"`);
   }
@@ -103,6 +105,14 @@ test('l\'esito segue l\'ordine del workflow e il registro punta solo al Minister
   const link = [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(link, ['https://www.salute.gov.it/LogoCommercioElettronico/CercaSitoEComm']);
   assert.equal((html.match(/<button(?![^>]*secondario)/g) ?? []).length, 1, 'una sola azione primaria');
+});
+
+test('gli esiti AIC sono i testi fissi previsti e non mostrano il codice', () => {
+  assert.equal(C.esitiAic.ricetta, 'richiede ricetta: non può essere venduto online');
+  assert.equal(C.esitiAic['senza-ricetta'], 'senza ricetta: online solo da venditori autorizzati, verifica il sito');
+  const html = V.esitoAic({ fonte: 'AIFA', data: '2026-12-01', confezioni: 1, stato: 'ricetta', codice: '000367045' });
+  assert.ok(!html.includes('000367045'));
+  assert.equal((html.match(/<button(?![^>]*secondario)/g) ?? []).length, 1);
 });
 
 test('gli esiti dello Scudo sono i testi fissi previsti', () => {

@@ -53,6 +53,7 @@ export const C = {
       verifica: { titolo: 'Verifica un sito', testo: 'Incolla un link e confrontalo con l\'elenco caricato.' },
       impara: { titolo: 'Impara con un esempio', testo: 'Prova un sito simulato e cerca gli elementi da verificare.' },
       patto: { titolo: 'Prepara un allenamento per un familiare', testo: 'Scegli 3 esempi e mandali con un link.' },
+      aic: { titolo: 'Controlla un codice AIC', testo: 'Scopri se la confezione richiede la ricetta.' },
       carta: { titolo: 'Carta dei 3 gesti', testo: 'Una carta a caratteri grandi da stampare.' },
       impostazioni: { titolo: 'Impostazioni di lettura', testo: 'Testo, contrasto, movimento e audio.' },
     },
@@ -129,6 +130,34 @@ export const C = {
     risulta: 'Risulta nell\'elenco consultato il {data}.',
     'non-risulta': 'Non risulta nell\'elenco consultato il {data}.',
     'non-verificabile': 'Non verificabile con i dati disponibili: apri il registro ufficiale del Ministero.',
+  },
+
+  // Controllo del codice AIC: legge solo il campo FORNITURA dei dati AIFA.
+  aic: {
+    titolo: 'Controlla un codice AIC',
+    istruzione: 'Il codice AIC è il numero di 9 cifre stampato sulla confezione, vicino alla scritta A.I.C.',
+    limite: 'Il controllo legge solo se la confezione richiede la ricetta, secondo i dati AIFA. Non valuta il medicinale e non è un consiglio. Il codice non viene salvato.',
+    principioAttivo: 'Non cerchiamo per principio attivo: lo stesso principio attivo può avere confezioni con e senza ricetta.',
+    etichetta: 'Codice AIC',
+    bottone: 'Verifica il codice',
+    datiTitolo: 'Dati consultati',
+    fonte: 'Fonte: {fonte}',
+    data: 'Aggiornato al: {data}',
+    copertura: 'Copertura: tutte le {n} confezioni presenti nel file AIFA.',
+    esitoTitolo: 'Esito del controllo',
+    vuoto: 'Scrivi il codice AIC prima di continuare.',
+    formato: 'Il codice AIC ha 9 cifre, senza lettere né spazi in mezzo. Controlla e riprova.',
+    erroreDati: 'Non riesco a caricare i dati AIFA. Riprova più tardi.',
+    nuova: 'Controlla un altro codice',
+    verificaSito: 'Verifica un sito',
+    altMascotte: 'Dinosauro medico consulta un foglio su una cartelletta',
+  },
+
+  // Esiti fissi del controllo AIC. Non modificarli.
+  esitiAic: {
+    ricetta: 'richiede ricetta: non può essere venduto online',
+    'senza-ricetta': 'senza ricetta: online solo da venditori autorizzati, verifica il sito',
+    'non-verificabile': 'Non posso verificare questo codice nei dati caricati.',
   },
 
   allenamento: {

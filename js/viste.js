@@ -154,7 +154,7 @@ export function scudo(elenco, prefs, { esito = null, errore = '', valore = '' } 
   const a = C.home.azioni;
   const percorsi = altri ? `<section aria-labelledby="altri-titolo">
       <h2 id="altri-titolo">${esc(s.altrePercorsi)}</h2>
-      <ul class="altri">${[['impara', '#/impara'], ['patto', '#/patto'], ['carta', '#/carta'], ['impostazioni', '#/preferenze']]
+      <ul class="altri">${[['aic', '#/aic'], ['impara', '#/impara'], ['patto', '#/patto'], ['carta', '#/carta'], ['impostazioni', '#/preferenze']]
         .map(([k, h]) => `<li><a href="${h}">${esc(a[k].titolo)}</a></li>`).join('')}</ul>
     </section>` : '';
 
@@ -191,6 +191,54 @@ export function esitoScudo(e, prefs = { audio: 'no' }) {
     ${disclaimer()}
     ${ascolta(prefs)}
     <button type="button" data-azione="nuova-verifica">${esc(s.nuova)}</button>
+  </section>`;
+}
+
+/* ---------- Codice AIC ---------- */
+
+function datiAic(ind, id) {
+  const A = C.aic;
+  return `<section class="dati" aria-labelledby="${id}">
+      <h2 id="${id}">${esc(A.datiTitolo)}</h2>
+      <ul>
+        <li>${esc(t(A.fonte, { fonte: ind.fonte }))}</li>
+        <li>${esc(t(A.data, { data: dataIt(ind.data) }))}</li>
+        <li>${esc(t(A.copertura, { n: Number(ind.confezioni).toLocaleString('it-IT') }))}</li>
+      </ul>
+    </section>`;
+}
+
+export function aic(indice, prefs, { esito = null, errore = '' } = {}) {
+  const A = C.aic;
+  if (!indice) return { titolo: A.titolo, html: `<h1 tabindex="-1">${esc(A.titolo)}</h1><p class="errore" role="alert">${esc(A.erroreDati)}</p>` };
+  if (esito) return { titolo: A.esitoTitolo, html: esitoAic(esito, prefs) };
+  return { titolo: A.titolo, html: `
+    <h1 tabindex="-1">${esc(A.titolo)}</h1>
+    <p>${esc(A.istruzione)}</p>
+    <p>${esc(A.limite)}</p>
+    <form class="modulo" data-azione="verifica-aic" novalidate>
+      <label for="codice">${esc(A.etichetta)}</label>
+      <input id="codice" name="codice" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="20"
+        ${errore ? 'aria-invalid="true" aria-describedby="codice-errore"' : ''}>
+      ${errore ? `<p id="codice-errore" class="errore">${esc(errore)}</p>` : ''}
+      ${datiAic(indice, 'aic-dati')}
+      <button type="submit">${esc(A.bottone)}</button>
+    </form>
+    <p>${esc(A.principioAttivo)}</p>` };
+}
+
+/** Esito AIC: testo fisso, fonte/data/copertura, 4 avvisi, una sola azione primaria. Il codice non è mostrato. */
+export function esitoAic(e, prefs = { audio: 'no' }) {
+  const A = C.aic;
+  return `<section class="esito" data-leggi aria-labelledby="esito-titolo" tabindex="-1">
+    <h1 id="esito-titolo">${esc(A.esitoTitolo)}</h1>
+    <img class="mascotte piccola" src="img/mascotte-elenco.webp" alt="" width="140" height="140">
+    <p class="esito-testo">${esc(C.esitiAic[e.stato])}</p>
+    ${e.stato === 'senza-ricetta' ? `<p><a href="#/verifica">${esc(A.verificaSito)}</a></p>` : ''}
+    ${datiAic(e, 'esito-dati')}
+    ${disclaimer()}
+    ${ascolta(prefs)}
+    <button type="button" data-azione="nuova-aic">${esc(A.nuova)}</button>
   </section>`;
 }
 

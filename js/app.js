@@ -2,6 +2,7 @@
 
 import { C } from './contenuti.js';
 import { verifica } from './scudo.js';
+import { verificaAic } from './aic.js';
 import * as V from './viste.js';
 import * as P from './preferenze.js';
 
@@ -9,9 +10,18 @@ const app = document.getElementById('app');
 const testata = document.getElementById('testata');
 let prefs = P.caricaPreferenze();
 let elenco = null;
+let indiceAic; // caricato solo quando serve (undefined = non ancora, null = errore)
 
 // Stato temporaneo in memoria (mai salvato: niente testo incollato, niente link).
-const stato = { selezionati: new Set(), rivelato: false, chiaveProva: '', esito: null, errore: '', valore: '', patto: null, messaggio: '' };
+const stato = { selezionati: new Set(), rivelato: false, chiaveProva: '', esito: null, errore: '', valore: '', patto: null, messaggio: '', aic: { esito: null, errore: '' } };
+
+async function caricaIndiceAic() {
+  if (indiceAic !== undefined) return;
+  try {
+    const r = await fetch('data/aifa/indice-fornitura.json');
+    indiceAic = r.ok ? await r.json() : null;
+  } catch { indiceAic = null; }
+}
 
 async function caricaElenco() {
   try {
@@ -68,6 +78,8 @@ function vista() {
       return V.prova(V.scenarioPerId(ids[n - 1]), stato.selezionati, prefs,
         { rivelato: stato.rivelato, n, tot: ids.length, avanti, fine: n === ids.length });
     }
+    case 'aic':
+      return indiceAic === undefined ? { titolo: C.aic.titolo, html: '' } : V.aic(indiceAic, prefs, stato.aic);
     case 'carta':
       return V.carta();
     default:
@@ -157,6 +169,11 @@ app.addEventListener('click', (ev) => {
       disegna();
       break;
     }
+    case 'nuova-aic':
+      stato.aic = { esito: null, errore: '' };
+      disegna({ focus: false });
+      app.querySelector('#codice')?.focus();
+      break;
     case 'nuova-verifica':
       Object.assign(stato, { esito: null, errore: '', valore: '' });
       disegna({ focus: false });
@@ -215,6 +232,20 @@ app.addEventListener('submit', (ev) => {
     disegna({ focus: false });
     app.querySelector('.esito')?.focus();
   }
+  if (form.dataset.azione === 'verifica-aic') {
+    // Il codice resta solo in memoria per il confronto: niente hash, localStorage o log.
+    const esito = verificaAic(form.codice.value, indiceAic);
+    form.codice.value = '';
+    if (esito.stato === 'vuoto' || esito.stato === 'formato') {
+      stato.aic = { esito: null, errore: C.aic[esito.stato] };
+      disegna({ focus: false });
+      app.querySelector('#codice')?.focus();
+      return;
+    }
+    stato.aic = { esito, errore: '' };
+    disegna({ focus: false });
+    app.querySelector('.esito')?.focus();
+  }
   if (form.dataset.azione === 'crea-patto') {
     const scelti = [...form.querySelectorAll('input[name="scenario"]:checked')].map((i) => i.value);
     if (scelti.length !== 3) {
@@ -229,6 +260,8 @@ app.addEventListener('submit', (ev) => {
 });
 
 window.addEventListener('hashchange', () => {
+  stato.aic = { esito: null, errore: '' };
+  if (location.hash.startsWith('#/aic') && indiceAic === undefined) caricaIndiceAic().then(() => disegna());
   Object.assign(stato, { esito: null, errore: '', valore: '' }); // uscendo dalla schermata il testo si cancella
   if (!location.hash.startsWith('#/patto')) stato.patto = null;
   stato.messaggio = '';
@@ -244,4 +277,4 @@ testata.addEventListener('click', (ev) => {
 
 P.applicaPreferenze(prefs);
 testata.innerHTML = V.intestazione();
-caricaElenco().then(() => disegna({ focus: false }));
+Promise.all([caricaElenco(), location.hash.startsWith('#/aic') ? caricaIndiceAic() : null]).then(() => disegna({ focus: false }));

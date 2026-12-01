@@ -19,6 +19,8 @@ python3 -m http.server 8000   # poi apri http://localhost:8000
 npm test                      # test dello Scudo + test anti-regole
 ```
 
+Controllo AIC: `js/aic.js` legge solo `FORNITURA` tramite una tabella esplicita. L'app carica `data/aifa/indice-fornitura.json` (solo codici, circa 340 KB), rigenerabile dal CSV con `node tools/indice-aifa.mjs`.
+
 Struttura: `js/contenuti.js` (unico file dei testi), `js/scudo.js` (verifica deterministica), `js/viste.js` (HTML), `js/app.js` (percorsi ed eventi), `js/preferenze.js` (dati solo locali), `data/elenco.json` (elenco sintetico), `img/` (versioni leggere degli asset in `brand/`).
 
 ## Licenza
