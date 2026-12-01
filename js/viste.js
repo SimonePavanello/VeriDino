@@ -259,7 +259,15 @@ export function aic(indice, prefs, { esito = null, errore = '' } = {}) {
   return { titolo: A.titolo, html: `
     <h1 tabindex="-1">${esc(A.titolo)}</h1>
     <p>${esc(A.istruzione)}</p>
-    <p>${esc(A.limite)}</p>
+    <details class="info-card">
+      <summary>${icona('info')}<span>${esc(A.info.titolo)}</span></summary>
+      <h2>${esc(A.info.cosaTitolo)}</h2>
+      <p>${esc(A.info.cosa)}</p>
+      <h2>${esc(A.info.doveTitolo)}</h2>
+      <ul>${A.info.dove.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>
+      <p class="nota">${esc(A.info.nota)}</p>
+    </details>
+    <p class="nota">${esc(A.limite)}</p>
     <form class="modulo" data-azione="verifica-aic" novalidate>
       <label for="codice">${esc(A.etichetta)}</label>
       <input id="codice" name="codice" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="20"

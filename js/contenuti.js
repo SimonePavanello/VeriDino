@@ -167,7 +167,19 @@ export const C = {
   // Controllo del codice AIC: legge solo il campo FORNITURA dei dati AIFA.
   aic: {
     titolo: 'Controlla un codice AIC',
-    istruzione: 'Il numero di 9 cifre sulla confezione, vicino ad «A.I.C.».',
+    istruzione: 'Scrivi il codice di 9 cifre della confezione.',
+    info: {
+      titolo: 'Cos\'è il codice AIC e dove lo trovo',
+      cosaTitolo: 'Cos\'è',
+      cosa: 'AIC vuol dire Autorizzazione all\'Immissione in Commercio. È il numero che AIFA dà a ogni confezione di medicinale autorizzata in Italia.',
+      doveTitolo: 'Dove lo trovo',
+      dove: [
+        'Sulla scatola, vicino alla scritta «A.I.C.» o «AIC n.».',
+        'Spesso è vicino al codice a barre.',
+        'Anche nel foglietto illustrativo dentro la confezione.',
+      ],
+      nota: 'Sono 9 cifre. Se inizia con 0, scrivi anche lo 0.',
+    },
     limite: 'Diciamo solo se serve la ricetta (dati AIFA). Non salviamo il codice.',
     principioAttivo: 'Non cerchiamo per principio attivo: lo stesso principio attivo può avere confezioni con e senza ricetta.',
     etichetta: 'Codice AIC',

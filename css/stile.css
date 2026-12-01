@@ -530,3 +530,19 @@ html[data-testo="molto-grande"] body:has(.azioni-fisse) { padding-bottom: calc(4
   .barra { position: static; }
   body, body:has(.azioni-fisse) { padding-bottom: 0; }
 }
+
+/* Card informativa apribile (codice AIC) */
+.info-card { margin: 1rem 0; background: var(--superficie); border: 1px solid var(--linea); border-radius: var(--raggio); box-shadow: var(--ombra); }
+.info-card summary {
+  display: flex; align-items: center; gap: .75rem; min-height: 56px; padding: .75rem 1rem; cursor: pointer;
+  font-weight: 700; list-style: none; border-radius: var(--raggio);
+}
+.info-card summary::-webkit-details-marker { display: none; }
+.info-card summary::after { content: "+"; margin-left: auto; font-size: 1.5rem; line-height: 1; color: var(--testo-2); }
+.info-card[open] summary::after { content: "–"; }
+.info-card summary .ic { width: 2rem; height: 2rem; }
+.info-card > :not(summary) { margin-left: 1rem; margin-right: 1rem; }
+.info-card h2 { font-size: .85rem; text-transform: uppercase; letter-spacing: .05em; color: var(--testo-2); margin: .5rem 1rem .25rem; }
+.info-card ul { padding-left: 2.2rem; margin-top: 0; }
+.info-card > .nota { padding-bottom: 1rem; margin-bottom: 0; }
+html[data-contrasto="alto"] .info-card { border: 3px solid #000; }
