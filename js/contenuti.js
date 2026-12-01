@@ -127,6 +127,12 @@ export const C = {
 
   // Spiegazioni fisse dell'esito: cosa vuol dire e cosa no. Mai un giudizio sul sito.
   significato: {
+    // Titolo-guida neutro sopra l'esito: dice dove guardare, non giudica il sito.
+    guida: {
+      risulta: 'Trovato nell\'elenco consultato',
+      'non-risulta': 'Non trovato nell\'elenco nazionale consultato',
+      'non-verificabile': 'Da controllare sul registro del Ministero',
+    },
     titolo: 'Cosa vuol dire',
     risulta: 'L\'indirizzo che hai incollato è scritto nell\'elenco consultato. Non è una garanzia sul sito, sui prodotti o sull\'acquisto.',
     'non-risulta': 'L\'indirizzo che hai incollato non è scritto nell\'elenco nazionale consultato a quella data.',

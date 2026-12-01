@@ -193,6 +193,7 @@ export function esitoScudo(e, prefs = { audio: 'no' }) {
     <div class="esito-testa">
       <img class="mascotte-esito" src="img/mascotte-${posa}.webp" alt="" width="200" height="200">
       <h1 id="esito-titolo">${esc(s.esitoTitolo)}</h1>
+      <p class="guida"><img src="img/esito-${e.stato === 'risulta' ? 'elenco' : 'registro'}.svg" alt="" aria-hidden="true" width="48" height="48"><span>${esc(M.guida[e.stato])}</span></p>
       <p class="esito-testo">${testo}</p>
     </div>
     <div class="esito-corpo">
