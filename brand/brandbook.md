@@ -62,7 +62,7 @@ Le icone non sostituiscono le istruzioni scritte. Nei pulsanti includere un’et
 - Gli esercizi sono simulati e riportano l’etichetta prevista dalle regole del progetto, anche nel testo condiviso.
 - Non introdurre nomi commerciali, prezzi, domini reali negli esempi o indicazioni su dove reperire prodotti.
 - Nessuna illustrazione deve suggerire diagnosi, efficacia, dosaggio o scelta di medicinali.
-- Per le farmacie, usare solo stati neutrali collegati alla copertura dell’elenco; niente semafori, bollini verdi o approvazioni.
+- Per le farmacie, usare solo stati neutrali collegati alla copertura dell’elenco; verde acqua per «risulta» e ambra per «non verificabile» o «non risulta», sempre con il testo fisso; niente rosso, croci, spunte o semafori.
 - Non aggiungere testi di schermata a questo documento: le stringhe visibili restano nel file unico dei contenuti.
 
 ## File

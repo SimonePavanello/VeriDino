@@ -18,7 +18,7 @@ Progetto per Beautiful Hack 2026, "Cure più veloci e sicure", Challenge 2. Se v
   - "Risulta nell'elenco consultato il [data]."
   - "Non risulta nell'elenco consultato il [data]." (solo con l'elenco nazionale completo e autorizzato)
   - "Non verificabile con i dati disponibili: apri il registro ufficiale del Ministero." (default se la copertura è parziale)
-- **Mai usare "truffa", "illegale", "falso" o "sospetto" riferiti a un sito.** Usa "elementi da verificare". Mai un semaforo verde.
+- **Mai usare "truffa", "illegale", "falso" o "sospetto" riferiti a un sito.** Usa "elementi da verificare". Colori dell'esito (decisione del team, 1/12): verde acqua del brandbook solo per "risulta", ambra per "non verificabile" e "non risulta". Mai rosso, croci o segni di accusa, nessuna spunta di approvazione; il colore non è mai l'unico segnale, il testo fisso resta.
 - **In ogni schermata di esito e sulla carta stampabile** devono comparire:
   - "Non è un consiglio d'acquisto";
   - "L'assenza da un elenco non prova un illecito";

@@ -275,7 +275,17 @@ html[data-contrasto="alto"] .guida { border-color: #000; }
 
 html[data-movimento="ridotto"] .esito *, html[data-movimento="ridotto"] .esito { animation: none !important; }
 @media (prefers-reduced-motion: reduce) { .esito, .esito * { animation: none !important; } }
-html[data-contrasto="alto"] .esito-testa { background: #fff; }
+/* Colore per stato: verde acqua = trovato nell'elenco; ambra = da controllare sul registro. Mai rosso. */
+.esito-risulta { --tinta: #DDF0EC; --accento: #16877F; }
+.esito-non-verificabile, .esito-non-risulta { --tinta: #FCEBC4; --accento: #B7791F; }
+.esito-risulta, .esito-non-verificabile, .esito-non-risulta { border-top: 8px solid var(--accento); }
+.esito-risulta .esito-testa, .esito-non-verificabile .esito-testa, .esito-non-risulta .esito-testa {
+  background: radial-gradient(circle at 50% 38%, var(--superficie) 0 34%, var(--tinta) 35% 100%);
+}
+.esito .guida { border-color: var(--accento, var(--bordo-controllo)); border-width: 3px; }
+html[data-contrasto="alto"] .esito-testa { background: #fff !important; }
+html[data-contrasto="alto"] .esito { border-top-color: #000 !important; }
+html[data-contrasto="alto"] .esito .guida { border-color: #000; }
 
 /* ---------- Allenamento ---------- */
 .etichetta-simulato {

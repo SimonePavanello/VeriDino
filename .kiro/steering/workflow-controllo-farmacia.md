@@ -61,7 +61,7 @@ Mostrare in quest’ordine:
 4. i quattro disclaimer obbligatori, sempre tutti visibili;
 5. una sola azione primaria per proseguire, per esempio «Controlla un altro link».
 
-Non mostrare semafori, bollini verdi, croci, spunte o colori che facciano intendere approvazione. La mascotte può accompagnare il messaggio con una posa neutra, ma non pronuncia né altera l’esito. Testo, fonte e data restano comprensibili anche senza immagini o audio.
+Colori (decisione del team, 1/12): verde acqua del brandbook per «risulta», ambra per «non verificabile» e «non risulta», accompagnati da icone neutre (cartelletta trovata, registro da aprire). Non usare rosso, croci, spunte o semafori: il colore orienta ma non approva e non accusa, e non è mai l’unico segnale. La mascotte può accompagnare il messaggio con una posa neutra, ma non pronuncia né altera l’esito. Testo, fonte e data restano comprensibili anche senza immagini o audio.
 
 #### Dominio presente
 

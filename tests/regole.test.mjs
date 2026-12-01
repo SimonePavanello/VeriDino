@@ -145,3 +145,15 @@ test('ogni testo mostrato viene dal file dei contenuti', () => {
   // L'unico testo statico (noscript) coincide con quello dei contenuti.
   assert.ok(readFileSync(join(RADICE, 'index.html'), 'utf8').includes(C.app.noscript));
 });
+
+test('esito: niente spunte, croci o rosso; il colore accompagna sempre il testo fisso', () => {
+  const base = { host: 'x.example', data: '2026-12-01', fonte: 'Elenco sintetico', copertura: 'demo' };
+  for (const stato of ['risulta', 'non-risulta', 'non-verificabile']) {
+    const html = V.esitoScudo({ ...base, stato });
+    assert.doesNotMatch(html, /[✓✔✗✘❌✅]/u, stato);
+    assert.ok(html.includes(`esito-${stato}`), stato);
+  }
+  const css = readFileSync(join(RADICE, 'css/stile.css'), 'utf8');
+  const blocco = css.slice(css.indexOf('.esito-risulta {'), css.indexOf('.esito .guida'));
+  assert.doesNotMatch(blocco, /#(?:F00|FF0000|E5|D3|C0|B0)[0-9A-F]{0,4}\b|\bred\b/i);
+});
