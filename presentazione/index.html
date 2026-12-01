@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VeriDino – presentazione</title>
+<link rel="icon" href="img/mascotte-logo.png">
+<style>
+  :root { --ink:#123C46; --acqua:#16877F; --verde:#B9D879; --crema:#FFF9EF; --corallo:#EF8068; --cerotto:#F2C36B; --tenue:#F5EFE4; --t2:#3E5C63; --ambra:#FCEBC4; --acquac:#DDF0EC; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--ink); overflow: hidden; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif; color: var(--ink); }
+  /* Palco 16:9 scalato alla finestra */
+  #palco { position: absolute; width: 1920px; height: 1080px; left: 50%; top: 50%; transform-origin: center; }
+  .slide { position: absolute; inset: 0; padding: 110px 150px; background: var(--crema); overflow: hidden;
+    opacity: 0; visibility: hidden; transition: opacity .45s ease, transform .45s ease; transform: translateX(40px); }
+  .slide.attiva { opacity: 1; visibility: visible; transform: none; }
+  .slide.prima { transform: translateX(-40px); }
+  .slide::before, .slide::after { content: ""; position: absolute; border-radius: 50%; z-index: 0; }
+  .slide::before { width: 900px; height: 900px; right: -300px; top: -360px; background: var(--verde); opacity: .16; }
+  .slide::after { width: 620px; height: 620px; left: -240px; bottom: -300px; background: var(--cerotto); opacity: .14; }
+  .slide > * { position: relative; z-index: 1; }
+  .occhiello { font-size: 30px; font-weight: 800; letter-spacing: 4px; text-transform: uppercase; color: var(--acqua); margin: 0 0 18px; }
+  h1 { font-size: 88px; line-height: 1.05; margin: 0 0 40px; font-weight: 850; letter-spacing: -1px; }
+  h2 { font-size: 66px; line-height: 1.1; margin: 0 0 36px; font-weight: 850; }
+  p, li { font-size: 38px; line-height: 1.4; }
+  .grande { font-size: 44px; font-weight: 650; }
+  .nota { font-size: 26px; color: var(--t2); }
+  /* Animazione d'ingresso a cascata */
+  .slide.attiva .in { animation: entra .6s cubic-bezier(.2,.8,.2,1) both; }
+  .slide.attiva .in:nth-child(2) { animation-delay: .08s } .slide.attiva .in:nth-child(3) { animation-delay: .16s }
+  .slide.attiva .in:nth-child(4) { animation-delay: .24s } .slide.attiva .in:nth-child(5) { animation-delay: .32s }
+  .slide.attiva .in:nth-child(6) { animation-delay: .40s }
+  @keyframes entra { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .slide, .slide.attiva .in { transition: none; animation: none; } }
+
+  .slide:has(.due) { padding: 70px 130px; }
+  .due h2 { font-size: 58px; margin-bottom: 30px; }
+  .due .punti li { font-size: 34px; margin-bottom: 18px; }
+  .due { display: grid; grid-template-columns: 1.1fr .9fr; gap: 80px; align-items: center; height: 100%; }
+  .tel { justify-self: center; width: 400px; height: 866px; border-radius: 54px; background: var(--ink); padding: 13px; box-shadow: 0 40px 90px rgba(18,60,70,.35); }
+  .tel img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 42px; display: block; }
+  .tels { display: flex; gap: 40px; justify-self: center; }
+  .tels .tel { width: 340px; height: 736px; }
+  .punti { list-style: none; padding: 0; margin: 0; }
+  .punti li { display: flex; gap: 24px; align-items: flex-start; margin: 0 0 26px; font-weight: 600; }
+  .punti li b { flex: none; width: 58px; height: 58px; border-radius: 50%; background: var(--acqua); color: #fff; display: grid; place-items: center; font-size: 28px; }
+  .card { background: #fff; border-radius: 36px; padding: 40px; box-shadow: 0 18px 46px rgba(18,60,70,.10); }
+  .griglia3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  .griglia2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 36px; }
+  .card h3 { font-size: 40px; margin: 18px 0 10px; line-height: 1.15; }
+  .card p { font-size: 30px; margin: 0; color: var(--t2); }
+  .ic { width: 110px; height: 110px; border-radius: 30px; background: var(--tenue); display: grid; place-items: center; }
+  .ic img { width: 72px; }
+  .numero { font-size: 280px; font-weight: 900; line-height: .9; letter-spacing: -6px; }
+  .centro { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; height: 100%; }
+  .pill { display: inline-block; padding: 10px 26px; border-radius: 999px; font-weight: 800; font-size: 28px; background: var(--cerotto); }
+  .esiti { display: flex; gap: 24px; margin-top: 20px; }
+  .esito { flex: 1; border-radius: 28px; padding: 26px 30px; font-size: 30px; font-weight: 750; border-top: 10px solid; }
+  .esito.ok { background: var(--acquac); border-color: var(--acqua); }
+  .esito.ko { background: var(--ambra); border-color: #B7791F; }
+  .esito small { display: block; font-size: 24px; font-weight: 600; color: var(--t2); margin-top: 6px; }
+  .avvisi { display: flex; gap: 20px; margin-top: 50px; }
+  .avvisi div { background: #fff; border-radius: 24px; padding: 22px 26px; font-size: 26px; font-weight: 750; box-shadow: 0 10px 26px rgba(18,60,70,.08); }
+  .mascotte-pose { display: flex; gap: 30px; align-items: flex-end; justify-content: center; margin-top: 30px; }
+  .mascotte-pose figure { margin: 0; text-align: center; }
+  .mascotte-pose img { width: 300px; }
+  .mascotte-pose figcaption { font-size: 26px; font-weight: 700; color: var(--t2); }
+  .titolo-slide .mascotte { width: 520px; }
+
+  /* Interfaccia del relatore */
+  #barra { position: fixed; left: 0; right: 0; bottom: 0; height: 6px; background: rgba(255,255,255,.15); z-index: 5; }
+  #barra i { display: block; height: 100%; background: var(--acqua); transition: width .3s; }
+  #numero { position: fixed; right: 18px; bottom: 16px; z-index: 5; color: #123C46; font: 700 16px system-ui; opacity: .7; }
+  #aiuto { position: fixed; left: 18px; bottom: 16px; z-index: 5; color: #123C46; font: 600 14px system-ui; opacity: .6; transition: opacity .4s; }
+  #aiuto.via { opacity: 0; }
+</style>
+</head>
+<body>
+<div id="palco">
+
+  <!-- 1. Titolo -->
+  <section class="slide titolo-slide">
+    <div class="centro">
+      <img class="mascotte in" src="img/mascotte-logo.png" alt="Mascotte VeriDino">
+      <h1 class="in" style="font-size:150px;margin:0">VeriDino</h1>
+      <p class="in grande" style="color:var(--acqua);margin:10px 0 30px">Il clic giusto, insieme.</p>
+      <p class="in nota">Team Universo 7 · Beautiful Hack 2026 · «Cure più veloci e sicure» · Challenge 2</p>
+    </div>
+  </section>
+
+  <!-- 2. Il problema -->
+  <section class="slide">
+    <p class="occhiello in">Il problema</p>
+    <h2 class="in">Comprare medicinali online è facile.<br>Riconoscere chi vende davvero, no.</h2>
+    <div class="griglia2 in" style="margin-top:40px">
+      <div class="card">
+        <div class="numero">69%</div>
+        <p style="font-size:36px;color:var(--ink);font-weight:650;margin-top:20px">ha comprato online</p>
+        <p class="nota" style="margin-top:12px">Dato della pagina della challenge.</p>
+      </div>
+      <div class="card">
+        <div class="numero" style="color:#B7791F">43%</div>
+        <p style="font-size:36px;color:var(--ink);font-weight:650;margin-top:20px">degli annunci illeciti viene riconosciuto</p>
+        <p class="nota" style="margin-top:12px">AIFA / progetto CAPSULE, gennaio 2024.</p>
+      </div>
+    </div>
+    <p class="in grande" style="margin-top:50px">I più esposti sono spesso i nostri nonni.</p>
+  </section>
+
+  <!-- 3. Stato dell'arte -->
+  <section class="slide">
+    <p class="occhiello in">Cosa c'è oggi</p>
+    <h2 class="in">Gli strumenti esistono, ma sono pensati per chi sa già dove guardare</h2>
+    <div class="griglia3 in">
+      <div class="card"><div class="ic"><img src="img/gesto-cerca.svg" alt=""></div>
+        <h3>Logo comune UE</h3><p>Obbligatorio per legge (D.Lgs. 219/2006, art. 112-quater). Ma si può copiare.</p></div>
+      <div class="card"><div class="ic"><img src="img/gesto-apri.svg" alt=""></div>
+        <h3>Registro del Ministero</h3><p>Elenco ufficiale dei venditori autorizzati. Va cercato e letto a mano.</p></div>
+      <div class="card"><div class="ic"><img src="img/ic-info.svg" alt=""></div>
+        <h3>Dati AIFA aperti</h3><p>Dicono quali confezioni richiedono la ricetta. Sono tabelle, non risposte.</p></div>
+    </div>
+    <p class="in grande" style="margin-top:50px">Manca un ponte semplice tra queste fonti e chi deve usarle.</p>
+  </section>
+
+  <!-- 4. La soluzione -->
+  <section class="slide">
+    <div class="due">
+      <div>
+        <p class="occhiello in">La nostra soluzione</p>
+        <h2 class="in">VeriDino: allenare le famiglie a fare il clic giusto</h2>
+        <ul class="punti">
+          <li class="in"><b>1</b>Verifica un sito sull'elenco ufficiale</li>
+          <li class="in"><b>2</b>Controlla se un medicinale richiede la ricetta</li>
+          <li class="in"><b>3</b>Impara con esempi simulati, insieme ai nipoti</li>
+        </ul>
+        <p class="in nota">Web app gratuita, senza account, funziona dal link di WhatsApp.</p>
+      </div>
+      <div class="tel in"><img src="img/02-home.png" alt="Schermata iniziale di VeriDino"></div>
+    </div>
+  </section>
+
+  <!-- 5. La mascotte -->
+  <section class="slide">
+    <p class="occhiello in">La nostra mascotte</p>
+    <h2 class="in">Un piccolo dinosauro medico che accompagna, non giudica</h2>
+    <div class="mascotte-pose in">
+      <figure><img src="img/mascotte-logo.png" alt=""><figcaption>Benvenuto</figcaption></figure>
+      <figure><img src="img/mascotte-elenco.png" alt=""><figcaption>Consulta l'elenco</figcaption></figure>
+      <figure><img src="img/mascotte-non-verificabile.png" alt=""><figcaption>Da controllare</figcaption></figure>
+      <figure><img src="img/mascotte-spiega.png" alt=""><figcaption>Spiega</figcaption></figure>
+    </div>
+    <p class="in grande" style="text-align:center;margin-top:30px">Ogni lezione finita sblocca un abito: un motivo gentile per tornare.</p>
+  </section>
+
+  <!-- 6. Fact checking dello store -->
+  <section class="slide">
+    <div class="due">
+      <div>
+        <p class="occhiello in">Fact checking del sito</p>
+        <h2 class="in">Incolli il link, VeriDino lo confronta con l'elenco</h2>
+        <ul class="punti">
+          <li class="in"><b>1</b>Confronto deterministico del dominio: nessuna AI decide</li>
+          <li class="in"><b>2</b>Smaschera i trucchi: lettere diverse, alfabeti simili, utente@dominio</li>
+          <li class="in"><b>3</b>L'indirizzo si legge lettera per lettera</li>
+        </ul>
+        <div class="esiti in">
+          <div class="esito ok">È nell'elenco<small>Fai comunque i 3 gesti</small></div>
+          <div class="esito ko">Fermati e chiedi al farmacista<small>Link al registro del Ministero</small></div>
+        </div>
+      </div>
+      <div class="tels in">
+        <div class="tel"><img src="img/04-risulta.png" alt="Esito: è nell'elenco"></div>
+        <div class="tel"><img src="img/05-nonverificabile.png" alt="Esito: da controllare"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Fact checking del prodotto (AIC) -->
+  <section class="slide">
+    <div class="due">
+      <div>
+        <p class="occhiello in">Fact checking del prodotto</p>
+        <h2 class="in">Il codice AIC dice se serve la ricetta</h2>
+        <ul class="punti">
+          <li class="in"><b>1</b>9 cifre dalla confezione, con la spiegazione di dove trovarle</li>
+          <li class="in"><b>2</b>160.119 confezioni dai dati aperti AIFA (CC BY 4.0)</li>
+          <li class="in"><b>3</b>Nessun nome commerciale, nessun consiglio</li>
+        </ul>
+        <div class="esiti in">
+          <div class="esito ok">Senza ricetta<small>Online solo da farmacie autorizzate</small></div>
+          <div class="esito ko">Serve la ricetta<small>Online non si vende</small></div>
+        </div>
+      </div>
+      <div class="tels in">
+        <div class="tel"><img src="img/07-aic.png" alt="Controllo del codice AIC"></div>
+        <div class="tel"><img src="img/08-aic-ricetta.png" alt="Esito: serve la ricetta"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Impara -->
+  <section class="slide">
+    <div class="due">
+      <div>
+        <p class="occhiello in">Impara</p>
+        <h2 class="in">Il nipote prepara, la nonna si allena</h2>
+        <ul class="punti">
+          <li class="in"><b>1</b>6 scenari simulati: logo copiato, sito sosia, post con fretta…</li>
+          <li class="in"><b>2</b>Si toccano gli indizi, poi una lezione gentile in 30 secondi</li>
+          <li class="in"><b>3</b>3 prove via link: prova 1 contro prova 3 mostra il progresso</li>
+        </ul>
+        <p class="in"><span class="pill">Allenamento di famiglia – sito simulato</span></p>
+      </div>
+      <div class="tels in">
+        <div class="tel"><img src="img/09-prova.png" alt="Prova: tocca gli indizi"></div>
+        <div class="tel"><img src="img/10-lezione.png" alt="Lezione"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Accessibilità -->
+  <section class="slide">
+    <p class="occhiello in">Accessibilità</p>
+    <h2 class="in">VeriDino non si dimentica di nessuno</h2>
+    <div class="griglia3 in">
+      <div class="card"><div class="ic"><img src="img/ic-lettura.svg" alt=""></div>
+        <h3>Si legge bene</h3><p>Testo da 20 px in su, 3 dimensioni, alto contrasto, zoom 200%.</p></div>
+      <div class="card"><div class="ic"><img src="img/ic-chiedi.svg" alt=""></div>
+        <h3>Si capisce subito</h3><p>Frasi brevi, una sola azione per schermata, colore mai unico segnale.</p></div>
+      <div class="card"><div class="ic"><img src="img/ic-info.svg" alt=""></div>
+        <h3>Si usa come si vuole</h3><p>Tastiera e lettori di schermo, audio solo su tocco, animazioni riducibili.</p></div>
+    </div>
+    <p class="in grande" style="margin-top:46px">Nessun account, nessun dato inviato: le preferenze restano sul telefono.</p>
+  </section>
+
+  <!-- 10. Conclusioni -->
+  <section class="slide">
+    <div class="due" style="height:auto">
+      <div>
+        <p class="occhiello in">Conclusioni</p>
+        <h2 class="in">3 gesti, allenati in famiglia</h2>
+        <ul class="punti">
+          <li class="in"><b>1</b>Cerca il logo comune UE</li>
+          <li class="in"><b>2</b>Toccalo: deve aprire salute.gov.it</li>
+          <li class="in"><b>3</b>Confronta l'indirizzo lettera per lettera</li>
+        </ul>
+        <p class="in grande">Nel dubbio, chiedi al farmacista.</p>
+        <p class="in nota">Fonti ufficiali e dati aperti · Siti simulati (.example) · Licenza PolyForm Noncommercial · github.com/SimonePavanello/VeriDino</p>
+      </div>
+      <div class="centro in"><img src="img/mascotte-spiega.png" alt="" style="width:440px"></div>
+    </div>
+    <div class="avvisi in">
+      <div>Non è un consiglio d'acquisto</div>
+      <div>L'assenza da un elenco non prova un illecito</div>
+      <div>Nel dubbio chiedi al farmacista o al medico</div>
+      <div>Emergenza: 112</div>
+    </div>
+  </section>
+
+</div>
+<div id="barra"><i></i></div>
+<div id="numero"></div>
+<div id="aiuto">→ / spazio / clic: avanti · ← indietro · F schermo intero</div>
+
+<script>
+  const slide = [...document.querySelectorAll('.slide')];
+  const palco = document.getElementById('palco');
+  let i = Math.max(0, Math.min(slide.length - 1, (parseInt(location.hash.slice(1), 10) || 1) - 1));
+
+  function scala() {
+    const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+    palco.style.transform = `translate(-50%, -50%) scale(${s})`;
+  }
+  function mostra(n) {
+    i = Math.max(0, Math.min(slide.length - 1, n));
+    slide.forEach((el, k) => { el.classList.toggle('attiva', k === i); el.classList.toggle('prima', k < i); });
+    document.querySelector('#barra i').style.width = `${((i + 1) / slide.length) * 100}%`;
+    document.getElementById('numero').textContent = `${i + 1} / ${slide.length}`;
+    history.replaceState(null, '', `#${i + 1}`);
+    document.getElementById('aiuto').classList.toggle('via', i > 0);
+  }
+  // Funziona con tastiera e con i telecomandi da presentazione (PageDown/PageUp).
+  addEventListener('keydown', (e) => {
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); mostra(i + 1); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); mostra(i - 1); }
+    else if (e.key === 'Home') mostra(0);
+    else if (e.key === 'End') mostra(slide.length - 1);
+    else if (e.key.toLowerCase() === 'f') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+  });
+  addEventListener('click', (e) => mostra(e.clientX < innerWidth / 3 ? i - 1 : i + 1));
+  addEventListener('resize', scala);
+  scala(); mostra(i);
+</script>
+</body>
+</html>
