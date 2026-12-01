@@ -174,6 +174,11 @@ export function scudo(elenco, prefs, { esito = null, errore = '', valore = '' } 
       <input id="link" name="link" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"
         ${errore ? 'aria-invalid="true" aria-describedby="link-errore"' : ''} value="${esc(valore)}">
       ${errore ? `<p id="link-errore" class="errore">${esc(errore)}</p>` : ''}
+      <div class="esempi" role="group" aria-labelledby="esempi-titolo">
+        <p id="esempi-titolo" class="esempi-titolo">${esc(s.esempiTitolo)}</p>
+        ${s.esempi.map((x) => `<button type="button" class="esempio" data-azione="esempio" data-valore="${esc(x.valore)}">
+          ${icona('sito')}<span><strong class="indirizzo">${esc(x.valore.replace(/^https?:\/\/(www\.)?/, ''))}</strong><span>${esc(x.etichetta)}</span></span></button>`).join('')}
+      </div>
       ${datiElenco(elenco, 'dati-titolo')}
       <button type="submit" class="pieno">${esc(s.bottone)}</button>
       <p class="nota">${esc(s.limite)}</p>

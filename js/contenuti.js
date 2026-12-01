@@ -124,6 +124,12 @@ export const C = {
     registroLink: 'Apri il registro ufficiale del Ministero',
     nuova: 'Controlla un altro link',
     altrePercorsi: 'Altro che puoi fare',
+    // Esempi simulati per la demo: un tocco compila il campo e avvia il confronto.
+    esempiTitolo: 'Prova con un sito simulato',
+    esempi: [
+      { valore: 'https://www.farmacia-luna.example', etichetta: 'Sito simulato presente nell\'elenco' },
+      { valore: 'https://farmacia-lunna.example', etichetta: 'Sito simulato sosia, assente dall\'elenco' },
+    ],
   },
 
   // Spiegazioni fisse dell'esito: cosa vuol dire e cosa no. Mai un giudizio sul sito.

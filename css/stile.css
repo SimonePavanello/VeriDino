@@ -331,6 +331,18 @@ html[data-contrasto="alto"] .griglia-avvisi li { border: 2px solid #000; backgro
 .simulato .tipo .ic { width: 1.4rem; height: 1.4rem; }
 .opzione .ic { width: 1.5rem; height: 1.5rem; }
 
+/* Esempi demo cliccabili */
+.esempi { display: grid; gap: .5rem; margin: 1rem 0 0; }
+.esempi-titolo { margin: 0; font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--testo-2); }
+button.esempio {
+  display: flex; align-items: center; gap: .75rem; width: 100%; margin: 0; padding: .6rem .9rem; text-align: left;
+  color: var(--testo); background: var(--superficie); border: 2px dashed var(--bordo-controllo); border-radius: 16px; font-weight: 400;
+}
+button.esempio:hover { background: var(--tenue); box-shadow: none; }
+button.esempio > span { display: grid; }
+button.esempio .indirizzo { background: none; padding: 0; font-size: .9rem; }
+button.esempio > span > span { font-size: .85rem; color: var(--testo-2); }
+
 /* ---------- Allenamento ---------- */
 .etichetta-simulato {
   display: inline-block; margin: .25rem 0; padding: .15rem .7rem;
