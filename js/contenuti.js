@@ -25,8 +25,9 @@ export const C = {
     navigazione: 'Navigazione principale',
     // Barra in basso, sempre visibile: etichette brevi.
     barra: [
-      { href: '#/', icona: 'sito', etichetta: 'Sito' },
+      { href: '#/verifica', icona: 'sito', etichetta: 'Sito' },
       { href: '#/aic', icona: 'aic', etichetta: 'Codice' },
+      { href: '#/', home: true, etichetta: 'Home' },
       { href: '#/impara', icona: 'impara', etichetta: 'Impara' },
       { href: '#/preferenze', icona: 'lettura', etichetta: 'Lettura' },
     ],

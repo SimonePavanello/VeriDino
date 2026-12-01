@@ -23,7 +23,9 @@ export function intestazione() {
     <a class="marchio" href="#/"><img src="img/mascotte-logo.webp" alt="" width="40" height="40">${esc(C.app.nome)}</a>
   </header>
   <nav class="barra" aria-label="${esc(C.nav.navigazione)}">
-    ${C.nav.barra.map((b) => `<a href="${b.href}">${icona(b.icona)}<span>${esc(b.etichetta)}</span></a>`).join('')}
+    ${C.nav.barra.map((b) => b.home
+      ? `<a href="${b.href}" class="barra-home"><span class="faccina"><img src="img/mascotte-faccina.webp" alt="" width="96" height="96"></span><span>${esc(b.etichetta)}</span></a>`
+      : `<a href="${b.href}">${icona(b.icona)}<span>${esc(b.etichetta)}</span></a>`).join('')}
   </nav>`;
 }
 

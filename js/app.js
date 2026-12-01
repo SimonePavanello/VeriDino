@@ -96,7 +96,7 @@ function disegna({ focus = true } = {}) {
   document.title = v.titolo === C.app.nome ? C.app.nome : `${v.titolo} – ${C.app.nome}`;
   app.innerHTML = v.html;
   const r = (location.hash.match(/^#\/(\w+)/) || [])[1] || '';
-  const attiva = r === 'aic' ? '#/aic' : (r === 'impara' || r === 'allena' || r === 'patto') ? '#/impara' : r === 'preferenze' ? '#/preferenze' : (r === '' || r === 'verifica') ? '#/' : '';
+  const attiva = r === 'aic' ? '#/aic' : (r === 'impara' || r === 'allena' || r === 'patto') ? '#/impara' : r === 'preferenze' ? '#/preferenze' : r === 'verifica' ? '#/verifica' : r === '' ? '#/' : '';
   testata.querySelectorAll('.barra a').forEach((a) => (a.getAttribute('href') === attiva ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
   // Ritardo progressivo delle lettere (impostato via CSSOM: la CSP non ammette attributi style).
   app.querySelectorAll('.lettera').forEach((el, i) => el.style.setProperty('--i', Math.min(i, 40)));
