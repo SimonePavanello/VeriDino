@@ -8,14 +8,19 @@
 <style>
   :root { --ink:#123C46; --acqua:#16877F; --verde:#B9D879; --crema:#FFF9EF; --corallo:#EF8068; --cerotto:#F2C36B; --tenue:#F5EFE4; --t2:#3E5C63; --ambra:#FCEBC4; --acquac:#DDF0EC; }
   * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; background: var(--ink); overflow: hidden; }
+  html, body { margin: 0; height: 100%; background: var(--crema); overflow: hidden; }
   body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif; color: var(--ink); }
   /* Palco 16:9 scalato alla finestra */
   #palco { position: absolute; width: 1920px; height: 1080px; left: 50%; top: 50%; transform-origin: center; }
   .slide { position: absolute; inset: 0; padding: 110px 150px; background: var(--crema); overflow: hidden;
-    opacity: 0; visibility: hidden; transition: opacity .45s ease, transform .45s ease; transform: translateX(40px); }
-  .slide.attiva { opacity: 1; visibility: visible; transform: none; }
-  .slide.prima { transform: translateX(-40px); }
+    opacity: 0; visibility: hidden; transform: scale(1.012);
+    transition: opacity .7s cubic-bezier(.4,0,.2,1), transform .9s cubic-bezier(.2,.7,.2,1), visibility 0s linear .7s; }
+  .slide.attiva { opacity: 1; visibility: visible; transform: none; z-index: 2;
+    transition: opacity .7s cubic-bezier(.4,0,.2,1), transform .9s cubic-bezier(.2,.7,.2,1), visibility 0s; }
+  .slide.prima { transform: scale(.988); }
+  .slide.uscente { opacity: 1; visibility: visible; z-index: 1; transition: none; }
+  /* Lo sfondo resta fermo tra le slide: i cerchi decorativi non lampeggiano */
+  .slide::before, .slide::after { transition: none; }
   .slide::before, .slide::after { content: ""; position: absolute; border-radius: 50%; z-index: 0; }
   .slide::before { width: 900px; height: 900px; right: -300px; top: -360px; background: var(--verde); opacity: .16; }
   .slide::after { width: 620px; height: 620px; left: -240px; bottom: -300px; background: var(--cerotto); opacity: .14; }
@@ -27,11 +32,11 @@
   .grande { font-size: 44px; font-weight: 650; }
   .nota { font-size: 26px; color: var(--t2); }
   /* Animazione d'ingresso a cascata */
-  .slide.attiva .in { animation: entra .6s cubic-bezier(.2,.8,.2,1) both; }
-  .slide.attiva .in:nth-child(2) { animation-delay: .08s } .slide.attiva .in:nth-child(3) { animation-delay: .16s }
-  .slide.attiva .in:nth-child(4) { animation-delay: .24s } .slide.attiva .in:nth-child(5) { animation-delay: .32s }
-  .slide.attiva .in:nth-child(6) { animation-delay: .40s }
-  @keyframes entra { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+  .slide.attiva .in { animation: entra .9s cubic-bezier(.16,1,.3,1) .15s both; }
+  .slide.attiva .in:nth-child(2) { animation-delay: .25s } .slide.attiva .in:nth-child(3) { animation-delay: .35s }
+  .slide.attiva .in:nth-child(4) { animation-delay: .45s } .slide.attiva .in:nth-child(5) { animation-delay: .55s }
+  .slide.attiva .in:nth-child(6) { animation-delay: .65s }
+  @keyframes entra { from { opacity: 0; transform: translateY(14px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
   @media (prefers-reduced-motion: reduce) { .slide, .slide.attiva .in { transition: none; animation: none; } }
 
   .slide:has(.due) { padding: 70px 130px; }
@@ -70,13 +75,14 @@
 
   /* Interfaccia del relatore */
   #barra { position: fixed; left: 0; right: 0; bottom: 0; height: 6px; background: rgba(255,255,255,.15); z-index: 5; }
-  #barra i { display: block; height: 100%; background: var(--acqua); transition: width .3s; }
+  #barra i { display: block; height: 100%; background: var(--acqua); transition: width .7s cubic-bezier(.4,0,.2,1); }
   #numero { position: fixed; right: 18px; bottom: 16px; z-index: 5; color: #123C46; font: 700 16px system-ui; opacity: .7; }
   #aiuto { position: fixed; left: 18px; bottom: 16px; z-index: 5; color: #123C46; font: 600 14px system-ui; opacity: .6; transition: opacity .4s; }
   #aiuto.via { opacity: 0; }
 </style>
 </head>
 <body>
+<!-- Background crema anche ai bordi: niente bande scure tra le slide -->
 <div id="palco">
 
   <!-- 1. Titolo -->
@@ -134,7 +140,7 @@
           <li class="in"><b>2</b>Controlla se un medicinale richiede la ricetta</li>
           <li class="in"><b>3</b>Impara con esempi simulati, insieme ai nipoti</li>
         </ul>
-        <p class="in nota">Web app gratuita, senza account, funziona dal link di WhatsApp.</p>
+        <p class="in nota">Web app gratuita, senza account, nessun dato inviato.</p>
       </div>
       <div class="tel in"><img src="img/02-home.png" alt="Schermata iniziale di VeriDino"></div>
     </div>
@@ -208,7 +214,7 @@
         <ul class="punti">
           <li class="in"><b>1</b>6 scenari simulati: logo copiato, sito sosia, post con fretta…</li>
           <li class="in"><b>2</b>Si toccano gli indizi, poi una lezione gentile in 30 secondi</li>
-          <li class="in"><b>3</b>3 prove via link: prova 1 contro prova 3 mostra il progresso</li>
+          <li class="in"><b>3</b>3 prove condivise con un link: prova 1 contro prova 3 mostra il progresso</li>
         </ul>
         <p class="in"><span class="pill">Allenamento di famiglia – sito simulato</span></p>
       </div>
@@ -274,6 +280,11 @@
   }
   function mostra(n) {
     i = Math.max(0, Math.min(slide.length - 1, n));
+    const vecchia = slide.find((el) => el.classList.contains('attiva'));
+    if (vecchia && vecchia !== slide[i]) {
+      vecchia.classList.add('uscente');
+      clearTimeout(vecchia._t); vecchia._t = setTimeout(() => vecchia.classList.remove('uscente'), 750);
+    }
     slide.forEach((el, k) => { el.classList.toggle('attiva', k === i); el.classList.toggle('prima', k < i); });
     document.querySelector('#barra i').style.width = `${((i + 1) / slide.length) * 100}%`;
     document.getElementById('numero').textContent = `${i + 1} / ${slide.length}`;
