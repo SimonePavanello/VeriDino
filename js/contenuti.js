@@ -125,6 +125,17 @@ export const C = {
     altrePercorsi: 'Altro che puoi fare',
   },
 
+  // Spiegazioni fisse dell'esito: cosa vuol dire e cosa no. Mai un giudizio sul sito.
+  significato: {
+    titolo: 'Cosa vuol dire',
+    risulta: 'L\'indirizzo che hai incollato è scritto nell\'elenco consultato. Non è una garanzia sul sito, sui prodotti o sull\'acquisto.',
+    'non-risulta': 'L\'indirizzo che hai incollato non è scritto nell\'elenco nazionale consultato a quella data.',
+    'non-verificabile': 'L\'elenco caricato non contiene tutti i venditori autorizzati. Con questi dati non possiamo dire se l\'indirizzo è registrato.',
+    lettereTitolo: 'L\'indirizzo, lettera per lettera',
+    lettereAiuto: 'Confrontalo con quello scritto nella pagina del Ministero: deve essere identico.',
+    passiTitolo: 'Cosa fare adesso',
+  },
+
   // Esiti fissi dello Scudo. {data} è la data dell'elenco consultato. Non modificarli.
   esiti: {
     risulta: 'Risulta nell\'elenco consultato il {data}.',

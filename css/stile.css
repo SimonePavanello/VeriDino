@@ -232,6 +232,43 @@ fieldset.scelta legend + * { clear: both; }
 .avvisi li { font-weight: 600; padding: .2rem 0 .2rem 1.1rem; position: relative; }
 .avvisi li::before { content: ""; position: absolute; left: 0; top: .8em; width: .4rem; height: .4rem; border-radius: 50%; background: var(--testo-2); }
 
+/* ---------- Esito animato (stessa palette neutra per tutti gli esiti) ---------- */
+.esito-risulta, .esito-non-risulta, .esito-non-verificabile { padding: 0; overflow: hidden; }
+.esito-testa {
+  position: relative; text-align: center; padding: 1.5rem 1.25rem 1.25rem;
+  background: radial-gradient(circle at 50% 38%, var(--superficie) 0 34%, var(--tenue) 35% 100%);
+  border-bottom: 1px solid var(--linea);
+}
+.esito-testa h1 { margin: .5rem 0 .25rem; }
+.mascotte-esito { display: block; width: 9.5rem; margin: 0 auto; animation: entra-mascotte 700ms cubic-bezier(.2,.8,.2,1.2) both, respira 4s ease-in-out 900ms 2; transform-origin: 50% 100%; }
+.esito-testa .esito-testo { margin: .25rem auto 0; max-width: 22em; animation: entra 500ms ease-out 250ms both; }
+.esito-corpo { padding: 1.25rem; }
+.esito-corpo > * { animation: entra 450ms ease-out both; }
+.esito-corpo > :nth-child(2) { animation-delay: 120ms; }
+.esito-corpo > :nth-child(3) { animation-delay: 220ms; }
+.esito-corpo > :nth-child(n+4) { animation-delay: 300ms; }
+.blocco { margin: 0 0 1.25rem; }
+.blocco h2, .esito-corpo .dati h2 { font-size: .85rem; text-transform: uppercase; letter-spacing: .05em; color: var(--testo-2); margin: 0 0 .5rem; }
+.blocco .gesti li { box-shadow: none; }
+
+.lettere { display: flex; flex-wrap: wrap; gap: .25rem; margin: .25rem 0 .75rem; }
+.lettera {
+  display: inline-grid; place-items: center; min-width: 1.6rem; height: 2.1rem; padding: 0 .2rem;
+  font-family: ui-monospace, "Cascadia Mono", "Noto Sans Mono", monospace; font-weight: 700;
+  background: var(--superficie); border: 2px solid var(--bordo-controllo); border-radius: 8px;
+  animation: lettera 300ms ease-out both; animation-delay: calc(400ms + var(--i, 0) * 35ms);
+}
+.lettera.segno-lettera { border-style: dashed; color: var(--testo-2); }
+
+@keyframes entra { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes entra-mascotte { from { opacity: 0; transform: translateY(18px) scale(.92); } to { opacity: 1; transform: none; } }
+@keyframes respira { 0%, 100% { transform: none; } 50% { transform: translateY(-4px) rotate(-1.5deg); } }
+@keyframes lettera { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+
+html[data-movimento="ridotto"] .esito *, html[data-movimento="ridotto"] .esito { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .esito, .esito * { animation: none !important; } }
+html[data-contrasto="alto"] .esito-testa { background: #fff; }
+
 /* ---------- Allenamento ---------- */
 .etichetta-simulato {
   display: inline-block; margin: .25rem 0; padding: .15rem .7rem;

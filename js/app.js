@@ -92,6 +92,8 @@ function disegna({ focus = true } = {}) {
   const v = vista();
   document.title = v.titolo === C.app.nome ? C.app.nome : `${v.titolo} – ${C.app.nome}`;
   app.innerHTML = v.html;
+  // Ritardo progressivo delle lettere (impostato via CSSOM: la CSP non ammette attributi style).
+  app.querySelectorAll('.lettera').forEach((el, i) => el.style.setProperty('--i', Math.min(i, 40)));
   if (focus) app.querySelector('[tabindex="-1"]')?.focus({ preventScroll: false });
 }
 

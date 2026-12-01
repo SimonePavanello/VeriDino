@@ -180,21 +180,41 @@ export function scudo(elenco, prefs, { esito = null, errore = '', valore = '' } 
 /** Esito: solo per "risulta", "non-risulta", "non-verificabile". Ordine fissato dal workflow. */
 export function esitoScudo(e, prefs = { audio: 'no' }) {
   const s = C.scudo;
+  const M = C.significato;
   const fisso = t(C.esiti[e.stato], { data: dataIt(e.data) });
   // Nel testo di non verificabilità la frase d'azione è il link al registro istituzionale.
   const testo = e.stato === 'non-verificabile'
     ? esc(fisso).replace(esc(s.registro), linkRegistro(s.registro))
     : esc(fisso);
   const posa = e.stato === 'non-verificabile' ? 'non-verificabile' : 'elenco';
-  return `<section class="esito" data-leggi aria-labelledby="esito-titolo" tabindex="-1">
-    <h1 id="esito-titolo">${esc(s.esitoTitolo)}</h1>
-    <img class="mascotte piccola" src="img/mascotte-${posa}.webp" alt="" width="140" height="140">
-    <p class="esito-testo">${testo}</p>
-    <p>${esc(s.dominioControllato)} <span class="indirizzo">${esc(e.host)}</span></p>
-    ${datiElenco(e, 'esito-dati')}
-    ${disclaimer()}
-    ${ascolta(prefs)}
-    <button type="button" data-azione="nuova-verifica">${esc(s.nuova)}</button>
+  const lettere = [...String(e.host ?? '')].map((c) =>
+    `<span class="lettera${c === '.' || c === '-' ? ' segno-lettera' : ''}">${esc(c)}</span>`).join('');
+  return `<section class="esito esito-${esc(e.stato)}" data-leggi aria-labelledby="esito-titolo" tabindex="-1">
+    <div class="esito-testa">
+      <img class="mascotte-esito" src="img/mascotte-${posa}.webp" alt="" width="200" height="200">
+      <h1 id="esito-titolo">${esc(s.esitoTitolo)}</h1>
+      <p class="esito-testo">${testo}</p>
+    </div>
+    <div class="esito-corpo">
+      <section class="blocco" aria-labelledby="lettere-titolo">
+        <h2 id="lettere-titolo">${esc(M.lettereTitolo)}</h2>
+        <p class="lettere" aria-hidden="true">${lettere}</p>
+        <p>${esc(s.dominioControllato)} <span class="indirizzo">${esc(e.host)}</span></p>
+        <p class="aiuto">${esc(M.lettereAiuto)}</p>
+      </section>
+      <section class="blocco" aria-labelledby="significato-titolo">
+        <h2 id="significato-titolo">${esc(M.titolo)}</h2>
+        <p>${esc(M[e.stato])}</p>
+      </section>
+      ${datiElenco(e, 'esito-dati')}
+      <section class="blocco" aria-labelledby="passi-titolo">
+        <h2 id="passi-titolo">${esc(M.passiTitolo)}</h2>
+        ${gesti()}
+      </section>
+      ${disclaimer()}
+      ${ascolta(prefs)}
+      <button type="button" data-azione="nuova-verifica">${esc(s.nuova)}</button>
+    </div>
   </section>`;
 }
 
