@@ -21,10 +21,10 @@ export function intestazione() {
   <a class="salta" href="#contenuto">${esc(C.app.saltaAlContenuto)}</a>
   <header class="testata">
     <a class="marchio" href="#/"><img src="img/mascotte-logo.webp" alt="" width="40" height="40">${esc(C.app.nome)}</a>
-    <nav aria-label="${esc(C.nav.navigazione)}">
-      <a href="#/preferenze"><img src="img/gesto-lettura.svg" alt="" aria-hidden="true" class="icona-piccola">${esc(C.nav.impostazioni)}</a>
-    </nav>
-  </header>`;
+  </header>
+  <nav class="barra" aria-label="${esc(C.nav.navigazione)}">
+    ${C.nav.barra.map((b) => `<a href="${b.href}">${icona(b.icona)}<span>${esc(b.etichetta)}</span></a>`).join('')}
+  </nav>`;
 }
 
 export function disclaimer() {
@@ -40,6 +40,16 @@ function cardAzioni(voci) {
   return `<ul class="griglia">${voci.map(([k, h]) => `
     <li><a class="card" href="${h}" data-azione="primo-accesso">${icona(a[k].icona, 'ic ic-card')}<strong>${esc(a[k].titolo)}</strong><span>${esc(a[k].testo)}</span></a></li>`).join('')}
   </ul>`;
+}
+
+/** Barra d'azione che resta visibile in basso: Ascolta + azione principale. */
+function barraAzioni(prefs, primaria) {
+  return `<div class="azioni-fisse">${ascolta(prefs)}${primaria}</div>`;
+}
+
+function gestiCompatti() {
+  return `<ol class="gesti-compatti">${C.gesti.map((g) => `
+    <li><img src="${esc(g.icona)}" alt="" aria-hidden="true"><span>${esc(g.titolo)}</span></li>`).join('')}</ol>`;
 }
 
 function gesti() {
@@ -160,7 +170,7 @@ export function scudo(elenco, prefs, { esito = null, errore = '', valore = '' } 
 
   const percorsi = altri ? `<section aria-labelledby="altri-titolo">
       <h2 id="altri-titolo">${esc(s.altrePercorsi)}</h2>
-      ${cardAzioni([['aic', '#/aic'], ['impara', '#/impara'], ['guardaroba', '#/guardaroba'], ['patto', '#/patto'], ['carta', '#/carta'], ['impostazioni', '#/preferenze']])}
+      ${cardAzioni([['guardaroba', '#/guardaroba'], ['patto', '#/patto'], ['carta', '#/carta']])}
     </section>` : '';
 
   return { titolo: s.titolo, html: `
@@ -211,8 +221,7 @@ export function esitoScudo(e, prefs = { audio: 'no' }, collezione = null) {
       <section class="blocco card-piatta" aria-labelledby="lettere-titolo">
         <h2 id="lettere-titolo" class="con-icona">${icona('lettere')}${esc(M.lettereTitolo)}</h2>
         <p class="lettere" aria-hidden="true">${lettere}</p>
-        <p>${esc(s.dominioControllato)} <span class="indirizzo">${esc(e.host)}</span></p>
-        <p class="aiuto">${esc(M.lettereAiuto)}</p>
+        <p class="aiuto"><span class="visivamente-nascosto">${esc(s.dominioControllato)} </span><span class="indirizzo">${esc(e.host)}</span> · ${esc(M.lettereAiuto)}</p>
       </section>
       <section class="blocco card-piatta" aria-labelledby="significato-titolo">
         <h2 id="significato-titolo" class="con-icona">${icona('significato')}${esc(M.titolo)}</h2>
@@ -221,11 +230,10 @@ export function esitoScudo(e, prefs = { audio: 'no' }, collezione = null) {
       ${datiElenco(e, 'esito-dati')}
       <section class="blocco" aria-labelledby="passi-titolo">
         <h2 id="passi-titolo" class="con-icona">${icona('passi')}${esc(M.passiTitolo)}</h2>
-        ${gesti()}
+        ${gestiCompatti()}
       </section>
       ${disclaimer()}
-      ${ascolta(prefs)}
-      <button type="button" data-azione="nuova-verifica">${esc(s.nuova)}</button>
+      ${barraAzioni(prefs, `<button type="button" data-azione="nuova-verifica">${esc(s.nuova)}</button>`)}
     </div>
   </section>`;
 }
@@ -268,13 +276,11 @@ export function esitoAic(e, prefs = { audio: 'no' }) {
   const A = C.aic;
   return `<section class="esito" data-leggi aria-labelledby="esito-titolo" tabindex="-1">
     <h1 id="esito-titolo">${esc(A.esitoTitolo)}</h1>
-    <img class="mascotte piccola" src="img/mascotte-elenco.webp" alt="" width="140" height="140">
     <p class="esito-testo">${esc(C.esitiAic[e.stato])}</p>
     ${e.stato === 'senza-ricetta' ? `<p><a href="#/verifica">${esc(A.verificaSito)}</a></p>` : ''}
     ${datiAic(e, 'esito-dati')}
     ${disclaimer()}
-    ${ascolta(prefs)}
-    <button type="button" data-azione="nuova-aic">${esc(A.nuova)}</button>
+    ${barraAzioni(prefs, `<button type="button" data-azione="nuova-aic">${esc(A.nuova)}</button>`)}
   </section>`;
 }
 
@@ -323,7 +329,9 @@ export function imparaElenco(collezione = {}) {
     <h2>${esc(I.sceltaTitolo)}</h2>
     <ul class="griglia">${C.scenari.map((s) => `
       <li><a class="card" href="#/impara/${esc(s.id)}">${icona(s.tipo, 'ic ic-card')}<strong>${esc(s.titolo)}</strong><span>${esc(s.descrizione)}</span></a></li>`).join('')}
-    </ul>` };
+    </ul>
+    <h2>${esc(I.altroTitolo)}</h2>
+    ${cardAzioni([['guardaroba', '#/guardaroba'], ['patto', '#/patto'], ['carta', '#/carta']])}` };
 }
 
 /** Una prova: ricerca degli indizi oppure (rivelato) la lezione. */
@@ -355,7 +363,7 @@ export function prova(sc, selezionati, prefs, { rivelato = false, n = null, tot 
     const i = C.scenari.indexOf(sc);
     const succ = C.scenari[i + 1];
     azioni = succ
-      ? `<a class="bottone" href="#/impara/${esc(succ.id)}">${esc(L.altro)}</a><a class="bottone secondario" href="#/impara">${esc(L.elenco)}</a>`
+      ? `<a class="bottone" href="#/impara/${esc(succ.id)}">${esc(L.altro)}</a>`
       : `<a class="bottone" href="#/impara">${esc(L.elenco)}</a>`;
   }
   return { titolo: L.titolo, html: `
@@ -376,8 +384,7 @@ export function prova(sc, selezionati, prefs, { rivelato = false, n = null, tot 
       ${gruppo(L.sfuggito, sfuggiti, 'sfuggito')}
       ${gruppo(L.ok, sc.parti.filter((p) => !p.indizio), 'neutro')}
     </section>
-    ${ascolta(prefs)}
-    <div class="azioni-fondo">${azioni}</div>` };
+    ${barraAzioni(prefs, azioni)}` };
 }
 
 export function patto({ scelti = [], link = '', errore = '', messaggio = '' } = {}) {

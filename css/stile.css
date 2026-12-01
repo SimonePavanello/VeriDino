@@ -263,7 +263,7 @@ html[data-contrasto="alto"] .progressione { border: 3px solid #000; }
 .guida img { width: 3.2rem; height: 3.2rem; flex: none; animation: icona 600ms cubic-bezier(.2,.8,.2,1.4) 350ms both; }
 @keyframes icona { from { opacity: 0; transform: scale(.6) rotate(-12deg); } to { opacity: 1; transform: none; } }
 html[data-contrasto="alto"] .guida { border-color: #000; }
-.mascotte-esito { display: block; width: 9.5rem; margin: 0 auto; animation: entra-mascotte 700ms cubic-bezier(.2,.8,.2,1.2) both, respira 4s ease-in-out 900ms 2; transform-origin: 50% 100%; }
+.mascotte-esito { display: block; width: 6.5rem; margin: 0 auto; animation: entra-mascotte 700ms cubic-bezier(.2,.8,.2,1.2) both, respira 4s ease-in-out 900ms 2; transform-origin: 50% 100%; }
 .esito-testa .esito-testo { margin: .25rem auto 0; max-width: 22em; animation: entra 500ms ease-out 250ms both; }
 .esito-corpo { padding: 1.25rem; }
 .esito-corpo > * { animation: entra 450ms ease-out both; }
@@ -473,3 +473,60 @@ html[data-contrasto="alto"] .abito.bloccato .opzione { border-style: dashed; }
 .esito .guida { display: grid; grid-template-columns: auto 1fr; align-items: center; text-align: left; }
 .guida, .guida * { overflow-wrap: normal; word-break: normal; hyphens: manual; }
 .guida > span { min-width: 0; }
+
+
+/* ---------- Navigazione: barra fissa in basso ---------- */
+body { padding-bottom: calc(4.6rem + env(safe-area-inset-bottom)); }
+.barra {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 4;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  padding: .3rem .25rem calc(.3rem + env(safe-area-inset-bottom));
+  background: var(--superficie); border-top: 1px solid var(--linea); box-shadow: 0 -6px 20px rgba(18,60,70,.08);
+}
+.barra a {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .1rem;
+  min-height: 56px; padding: .2rem; margin: 0 .15rem; border-radius: 14px;
+  color: var(--testo-2); font-weight: 700; font-size: .8rem; text-decoration: none;
+}
+.barra a .ic { width: 1.6rem; height: 1.6rem; }
+.barra a[aria-current="page"] { color: var(--testo); background: var(--tenue); }
+.barra a[aria-current="page"] span { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 2px; }
+html[data-contrasto="alto"] .barra { border-top: 3px solid #000; }
+.testata { justify-content: center; }
+
+/* Azioni dell'esito sempre a portata di pollice: barra fissa sopra la navigazione */
+.azioni-fisse {
+  position: fixed; left: 0; right: 0; bottom: calc(4.6rem + env(safe-area-inset-bottom)); z-index: 3;
+  display: flex; flex-wrap: wrap; gap: .5rem; align-items: stretch;
+  max-width: 36rem; margin: 0 auto; padding: .5rem 1rem;
+  background: color-mix(in srgb, var(--sfondo) 94%, transparent); backdrop-filter: blur(6px);
+  border-top: 1px solid var(--linea);
+}
+body:has(.azioni-fisse) { padding-bottom: calc(9.5rem + env(safe-area-inset-bottom)); }
+.azioni-fisse > * { margin: 0 !important; flex: 1 1 9rem; width: auto !important; min-height: 52px; }
+.azioni-fisse .ascolta { flex: 0 0 auto; padding: .5rem 1rem; }
+.azioni-fisse, .azioni-fisse * { overflow-wrap: normal; word-break: normal; }
+html[data-contrasto="alto"] .azioni-fisse { background: #fff; border-top: 3px solid #000; }
+
+/* Gesti in forma breve nell'esito */
+.gesti-compatti { list-style: none; padding: 0; margin: 0; display: grid; gap: .4rem; counter-reset: g; }
+.gesti-compatti li { counter-increment: g; display: flex; align-items: center; gap: .6rem; font-weight: 700; }
+.gesti-compatti li::before { content: counter(g); display: grid; place-items: center; width: 1.6rem; height: 1.6rem; flex: none; border-radius: 50%; font-size: .85rem; color: var(--su-primario); background: var(--primario); }
+.gesti-compatti img { width: 1.8rem; height: 1.8rem; flex: none; }
+
+/* Più compatto */
+.blocco { margin-bottom: .9rem; }
+.esito-corpo { padding: 1rem 1.25rem 1.25rem; }
+.dati { padding: .6rem .9rem; }
+.lettere { margin: .1rem 0 .5rem; }
+.esito .aiuto { margin: 0; }
+@media print { .barra, .azioni-fisse { display: none !important; } body { padding-bottom: 0; } }
+
+/* Testo molto grande o schermo basso (zoom): la barra d'azione torna nel flusso per non coprire il contenuto. */
+html[data-testo="molto-grande"] .azioni-fisse { position: static; margin-top: 1rem !important; padding: .5rem 0; background: none; border: 0; }
+html[data-testo="molto-grande"] body:has(.azioni-fisse) { padding-bottom: calc(4.6rem + env(safe-area-inset-bottom)); }
+@media (max-height: 30rem) {
+  .azioni-fisse { position: static; margin-top: 1rem !important; padding: .5rem 0; background: none; border: 0; }
+  .barra { position: static; }
+  body, body:has(.azioni-fisse) { padding-bottom: 0; }
+}
