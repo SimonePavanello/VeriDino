@@ -20,11 +20,16 @@ const RE_INDIRIZZO =
 
 const PUNTEGGIATURA_FINALE = /[.,;:!?)\]}»"'’]+$/u;
 
+/** Estrae tutti gli indirizzi web presenti nel testo. */
+export function estraiIndirizzi(testo) {
+  if (typeof testo !== 'string') return [];
+  const re = new RegExp(RE_INDIRIZZO.source, 'giu');
+  return [...testo.normalize('NFKC').matchAll(re)].map((m) => m[0].replace(PUNTEGGIATURA_FINALE, ''));
+}
+
 /** Estrae il primo indirizzo web presente nel testo, o null. */
 export function estraiIndirizzo(testo) {
-  if (typeof testo !== 'string') return null;
-  const m = testo.normalize('NFKC').match(RE_INDIRIZZO);
-  return m ? m[0].replace(PUNTEGGIATURA_FINALE, '') : null;
+  return estraiIndirizzi(testo)[0] ?? null;
 }
 
 /**
@@ -79,7 +84,7 @@ function indice(elenco) {
       if (!n) continue;
       host.set(n.host, voce);
       // Corrispondenza per sottodominio solo se la voce è registrata sul dominio stesso:
-      // una voce "negozio.piattaforma.it" non deve far risultare ogni altro negozio della piattaforma.
+      // una voce "negozio.piattaforma.example" non deve far risultare ogni altro negozio della piattaforma.
       if (n.host === n.dominio && !dominio.has(n.dominio)) dominio.set(n.dominio, voce);
     }
     indici.set(elenco, { host, dominio });
@@ -108,13 +113,17 @@ function cercaSosia(n, elenco) {
  * Verifica un testo/indirizzo contro un elenco.
  * elenco: { fonte, data, copertura: "demo" | "parziale" | "nazionale", domini: [string] }
  * Esito: { stato, host?, dominio?, corrispondenza?, voce?, sosiaDi?, nonAscii?, fonte, data, copertura }
- * stato: "risulta" | "non-risulta" | "non-verificabile" | "illeggibile"
- *  - "non-risulta" solo con copertura completa ("nazionale") o di dimostrazione ("demo");
- *    con copertura parziale l'assenza diventa "non-verificabile".
+ * stato: "risulta" | "non-risulta" | "non-verificabile" | "illeggibile" | "multipli"
+ *  - "non-risulta" solo con l'elenco nazionale completo e autorizzato ("nazionale");
+ *    con copertura demo o parziale l'assenza è sempre "non-verificabile".
+ *  - "multipli": il testo contiene più indirizzi diversi; si chiede di incollarne uno.
+ *  - sosiaDi è un indizio ausiliario per gli esercizi (solo domini .example): non cambia lo stato.
  */
 export function verifica(input, elenco) {
   const meta = { fonte: elenco.fonte, data: elenco.data, copertura: elenco.copertura };
-  const n = normalizza(estraiIndirizzo(input));
+  const trovati = estraiIndirizzi(input).map(normalizza).filter(Boolean);
+  if (new Set(trovati.map((n) => n.host)).size > 1) return { stato: 'multipli', ...meta };
+  const n = trovati[0];
   if (!n) return { stato: 'illeggibile', ...meta };
 
   const idx = indice(elenco);
@@ -125,6 +134,6 @@ export function verifica(input, elenco) {
   if (idx.dominio.has(n.dominio)) {
     return { ...base, stato: 'risulta', corrispondenza: 'dominio', voce: idx.dominio.get(n.dominio) };
   }
-  const completo = elenco.copertura === 'nazionale' || elenco.copertura === 'demo';
+  const completo = elenco.copertura === 'nazionale';
   return { ...base, stato: completo ? 'non-risulta' : 'non-verificabile', sosiaDi: cercaSosia(n, elenco) };
 }

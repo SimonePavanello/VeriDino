@@ -1,0 +1,180 @@
+/* VeriDino – stile. Colori dal brandbook; testo base ≥ 20px; contrasto AA. */
+
+:root {
+  --inchiostro: #123C46;
+  --acqua: #16877F;
+  --acqua-scuro: #0E5F59;
+  --verde: #B9D879;
+  --crema: #FFF9EF;
+  --corallo: #EF8068;
+  --cerotto: #F2C36B;
+  --sfondo: var(--crema);
+  --testo: var(--inchiostro);
+  --superficie: #FFFFFF;
+  --bordo: var(--inchiostro);
+  --primario: var(--inchiostro);
+  --su-primario: #FFFFFF;
+  --focus: #123C46;
+  --durata: 150ms;
+  font-size: 20px;
+}
+html[data-testo="piu-grande"] { font-size: 24px; }
+html[data-testo="molto-grande"] { font-size: 28px; }
+
+html[data-contrasto="alto"] {
+  --sfondo: #FFFFFF;
+  --testo: #000000;
+  --superficie: #FFFFFF;
+  --bordo: #000000;
+  --primario: #000000;
+  --su-primario: #FFFFFF;
+  --focus: #000000;
+  --acqua-scuro: #000000;
+}
+html[data-movimento="ridotto"] { --durata: 0ms; scroll-behavior: auto; }
+@media (prefers-reduced-motion: reduce) { :root { --durata: 0ms; } }
+
+* { box-sizing: border-box; }
+html { background: var(--sfondo); }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--testo);
+  background: var(--sfondo);
+  overflow-wrap: anywhere;
+}
+main { max-width: 40rem; margin: 0 auto; padding: 1rem 1rem 3rem; }
+main:focus { outline: none; }
+h1 { font-size: 1.6rem; line-height: 1.25; margin: .5rem 0 1rem; }
+h2 { font-size: 1.25rem; margin: 1.5rem 0 .5rem; }
+h3 { font-size: 1.1rem; margin: 1rem 0 .25rem; }
+p, li { max-width: 36em; }
+a { color: var(--acqua-scuro); text-underline-offset: .15em; }
+img { max-width: 100%; height: auto; }
+
+:focus-visible { outline: 4px solid var(--focus); outline-offset: 3px; }
+h1:focus { outline: none; }
+
+/* Salta al contenuto */
+.salta { position: absolute; left: -999px; top: 0; background: var(--primario); color: var(--su-primario); padding: .5rem 1rem; z-index: 2; }
+.salta:focus { left: .5rem; }
+
+/* Testata */
+.testata {
+  display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; justify-content: space-between;
+  padding: .5rem 1rem; border-bottom: 3px solid var(--bordo); background: var(--superficie);
+}
+.marchio { font-weight: 800; font-size: 1.2rem; color: var(--testo); text-decoration: none; }
+.testata nav { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+.testata nav a { display: inline-flex; align-items: center; gap: .35rem; min-height: 48px; color: var(--testo); font-weight: 600; }
+.icona-piccola { width: 1.4em; height: 1.4em; }
+
+/* Bottoni: grandi, distanziati, etichetta esplicita */
+button, .bottone {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 56px; padding: .6rem 1.2rem; margin: .5rem .5rem .5rem 0;
+  font: inherit; font-weight: 700; text-decoration: none; text-align: center;
+  color: var(--su-primario); background: var(--primario);
+  border: 3px solid var(--primario); border-radius: 12px; cursor: pointer;
+  transition: transform var(--durata);
+}
+button:active, .bottone:active { transform: translateY(1px); }
+.secondario, button.secondario, .bottone.secondario { color: var(--primario); background: var(--superficie); }
+.pari { display: flex; flex-wrap: wrap; gap: .5rem; }
+.pari .bottone { flex: 1 1 12rem; color: var(--primario); background: var(--superficie); }
+.navigazione-passi { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; }
+
+/* Schede di scelta */
+.azioni { list-style: none; padding: 0; display: grid; gap: .75rem; }
+.scheda {
+  display: block; padding: 1rem; border: 3px solid var(--bordo); border-radius: 14px;
+  background: var(--superficie); color: var(--testo); text-decoration: none;
+}
+.scheda strong { display: block; font-size: 1.15rem; text-decoration: underline; text-underline-offset: .15em; }
+.scheda span { display: block; }
+
+.mascotte { display: block; width: 12rem; margin: 0 auto; }
+.mascotte.piccola { width: 7rem; margin: 0 0 .5rem; }
+
+/* I 3 gesti */
+.gesti { list-style: none; padding: 0; counter-reset: gesto; display: grid; gap: .75rem; }
+.gesti li {
+  counter-increment: gesto; display: flex; gap: .75rem; align-items: flex-start;
+  padding: .75rem; border: 3px solid var(--bordo); border-radius: 14px; background: var(--superficie);
+}
+.gesti img { width: 3rem; height: 3rem; flex: none; color: var(--testo); }
+.gesti strong::before { content: counter(gesto) ". "; }
+.gesti strong, .gesti span { display: block; }
+.chiusura { font-weight: 700; }
+
+/* Moduli */
+.modulo label, label[for] { display: block; font-weight: 700; margin-top: 1rem; }
+input[type="text"] {
+  width: 100%; min-height: 56px; padding: .5rem .75rem; font: inherit;
+  color: var(--testo); background: var(--superficie); border: 3px solid var(--bordo); border-radius: 10px;
+}
+.aiuto { margin: .25rem 0; }
+.errore { font-weight: 700; border-left: 6px solid var(--corallo); padding-left: .6rem; }
+.errore::before { content: "! "; }
+fieldset.scelta { border: 3px solid var(--bordo); border-radius: 14px; margin: 1rem 0; padding: .5rem 1rem 1rem; background: var(--superficie); }
+legend { font-weight: 800; font-size: 1.15rem; padding: 0 .3rem; }
+.opzione { display: flex; align-items: center; gap: .75rem; min-height: 52px; font-weight: 600; cursor: pointer; }
+.opzione input { width: 1.4rem; height: 1.4rem; accent-color: var(--primario); flex: none; }
+.passo { font-weight: 700; margin: 0; }
+.anteprima { border: 3px dashed var(--bordo); border-radius: 10px; padding: .75rem; }
+.riepilogo div { padding: .5rem 0; border-bottom: 2px solid var(--bordo); }
+.riepilogo dt { font-weight: 800; }
+.riepilogo dd { margin: 0; }
+.stato:empty { display: none; }
+.stato { font-weight: 700; }
+
+/* Scudo */
+.dati { margin: 1rem 0; border: 3px solid var(--bordo); border-radius: 14px; padding: .25rem 1rem; background: var(--superficie); }
+.esito { border: 4px solid var(--bordo); border-radius: 16px; padding: 1rem; background: var(--superficie); margin: 1rem 0; }
+.esito:focus { outline: 4px solid var(--focus); outline-offset: 3px; }
+.esito-testo { font-size: 1.25rem; font-weight: 800; }
+.indirizzo { font-family: ui-monospace, "Cascadia Mono", "Noto Sans Mono", monospace; }
+.avvisi { clear: both; border-top: 3px solid var(--bordo); margin-top: 1rem; }
+.avvisi h2 { font-size: 1.1rem; }
+.avvisi li { font-weight: 600; }
+
+/* Allenamento */
+.etichetta-simulato {
+  display: inline-block; font-weight: 800; padding: .2rem .6rem; margin: .25rem 0;
+  border: 3px solid var(--bordo); border-radius: 8px; background: var(--cerotto); color: #000;
+}
+html[data-contrasto="alto"] .etichetta-simulato { background: #FFFFFF; }
+.simulato { margin: 1rem 0; padding: .75rem; border: 4px dashed var(--bordo); border-radius: 16px; background: var(--superficie); }
+.simulato.tipo-post, .simulato.tipo-messaggio { border-style: dotted; }
+.parti { list-style: none; padding: 0; margin: .5rem 0 0; display: grid; gap: .6rem; }
+button.parte {
+  display: block; width: 100%; margin: 0; text-align: left; font-weight: 600;
+  color: var(--testo); background: var(--sfondo); border: 3px solid var(--bordo);
+}
+button.parte[aria-pressed="true"] { border-width: 5px; background: var(--superficie); box-shadow: inset 8px 0 0 var(--corallo); }
+html[data-contrasto="alto"] button.parte[aria-pressed="true"] { box-shadow: inset 8px 0 0 #000; }
+.segno { display: block; font-weight: 800; text-decoration: underline; }
+li.parte { padding: .6rem .8rem; border: 3px solid var(--bordo); border-radius: 12px; }
+li.parte.trovato, li.parte.sfuggito { border-width: 5px; }
+li.parte.neutro { border-style: dashed; }
+.lezione-lista { padding-left: 1.2rem; }
+.lezione-lista li { margin: .6rem 0; }
+.lezione { font-weight: 700; font-size: 1.1rem; border-left: 6px solid var(--acqua); padding-left: .75rem; }
+.gesto { display: flex; align-items: center; gap: .75rem; font-weight: 700; }
+.gesto img { width: 3rem; height: 3rem; }
+
+/* Carta stampabile */
+.carta { border: 4px solid var(--bordo); border-radius: 16px; padding: 1rem; background: var(--superficie); }
+.carta h1 { font-size: 2rem; }
+.sottotitolo { font-size: 1.2rem; font-weight: 700; }
+.fonti { font-size: 1rem; }
+
+@media print {
+  :root { font-size: 22pt; }
+  .testata, .non-stampa, .salta { display: none !important; }
+  body, html { background: #fff; color: #000; }
+  main { max-width: none; padding: 0; }
+  .carta { border: 3px solid #000; }
+}

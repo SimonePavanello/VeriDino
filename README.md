@@ -8,8 +8,18 @@ VeriDino aiuta a riconoscere i canali di vendita online di medicinali autorizzat
 
 ## Fonti dei dati
 - Ministero della Salute, elenco dei soggetti autorizzati alla vendita online di medicinali senza obbligo di prescrizione (art. 112-quater D.Lgs. 219/2006).
-- AIFA Open Data (CC BY 4.0), se usati.
+- AIFA Open Data, «Elenco confezioni con classe di fornitura» (`confezioni_fornitura.csv`), © AIFA – Agenzia Italiana del Farmaco, licenza [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), scaricato da https://www.aifa.gov.it/open-data il 1/12/2026 (versione del file: 1/12/2026). File in `data/aifa/confezioni_fornitura.csv`, **modificato**: conservate solo le colonne `CODICE_AIC`, `PA_ASSOCIATI`, `FORNITURA` (nessuna denominazione, descrizione o azienda).
 - Tutti i siti e gli annunci delle demo sono **simulati** (domini `.example`).
+
+## Avvio e test
+Web app statica, senza dipendenze. Serve un server locale (i moduli JS non funzionano da `file://`), anche offline:
+
+```sh
+python3 -m http.server 8000   # poi apri http://localhost:8000
+npm test                      # test dello Scudo + test anti-regole
+```
+
+Struttura: `js/contenuti.js` (unico file dei testi), `js/scudo.js` (verifica deterministica), `js/viste.js` (HTML), `js/app.js` (percorsi ed eventi), `js/preferenze.js` (dati solo locali), `data/elenco.json` (elenco sintetico), `img/` (versioni leggere degli asset in `brand/`).
 
 ## Licenza
 [PolyForm Noncommercial 1.0.0](LICENSE). L'uso commerciale non è consentito.

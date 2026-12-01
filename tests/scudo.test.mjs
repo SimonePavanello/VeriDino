@@ -5,6 +5,8 @@ import { estraiIndirizzo, normalizza, verifica } from '../js/scudo.js';
 
 const demo = JSON.parse(readFileSync(new URL('../data/elenco.json', import.meta.url)));
 const parziale = { ...demo, copertura: 'parziale' };
+// Solo per i test: stesso elenco sintetico, trattato come se fosse nazionale e completo.
+const nazionale = { ...demo, copertura: 'nazionale' };
 const stato = (t, e = demo) => verifica(t, e).stato;
 
 test('estrae il primo indirizzo da un messaggio', () => {
@@ -22,7 +24,7 @@ test('normalizza schema, www, porta, percorso, maiuscole e punto finale', () => 
 
 test('il trucco utente@dominio porta al dominio vero', () => {
   assert.equal(normalizza('https://farmacia-luna.example@altro-sito.example/').host, 'altro-sito.example');
-  assert.equal(stato('https://farmacia-luna.example@altro-sito.example/'), 'non-risulta');
+  assert.equal(stato('https://farmacia-luna.example@altro-sito.example/', nazionale), 'non-risulta');
 });
 
 test('indirizzi non leggibili', () => {
@@ -46,12 +48,28 @@ test('sottodominio di un dominio in elenco: risulta, ma segnalato come corrispon
 
 test('piattaforma condivisa: un altro negozio sulla stessa piattaforma NON risulta', () => {
   // "shop.farmacia-del-ponte.example" è registrato con il sottodominio: vale solo quello.
-  assert.equal(stato('altro-negozio.farmacia-del-ponte.example'), 'non-risulta');
-  assert.equal(stato('farmacia-del-ponte.example'), 'non-risulta');
+  assert.equal(stato('altro-negozio.farmacia-del-ponte.example', nazionale), 'non-risulta');
+  assert.equal(stato('farmacia-del-ponte.example', nazionale), 'non-risulta');
 });
 
-test('dominio non in elenco con copertura demo: non risulta', () => {
-  assert.equal(stato('farmacia-luna-offerte.example'), 'non-risulta');
+test('dominio non in elenco: "non risulta" solo con elenco nazionale', () => {
+  assert.equal(stato('farmacia-luna-offerte.example', nazionale), 'non-risulta');
+});
+
+test('elenco demo: l\'assenza è sempre "non verificabile", mai "non risulta"', () => {
+  for (const d of ['farmacia-luna-offerte.example', 'farmacia-lunna.example', 'altro-negozio.farmacia-del-ponte.example']) {
+    assert.equal(stato(d), 'non-verificabile', d);
+  }
+});
+
+test('più indirizzi diversi nel testo: si chiede di incollarne uno', () => {
+  assert.equal(stato('guarda farmacia-luna.example oppure parafarmacia-mare.example'), 'multipli');
+  assert.equal(stato('farmacia-luna.example e anche https://www.farmacia-luna.example/x'), 'risulta'); // stesso sito
+});
+
+test('i sosia non cambiano l\'esito', () => {
+  assert.equal(verifica('farmacia-lunna.example', nazionale).stato, 'non-risulta');
+  assert.equal(verifica('farmacia-lunna.example', parziale).stato, 'non-verificabile');
 });
 
 test('copertura parziale: l\'assenza non diventa mai "non risulta"', () => {
@@ -66,7 +84,7 @@ test('sosia: una lettera in più o in meno', () => {
 
 test('sosia: omoglifi (cirillico) e caratteri confondibili', () => {
   const e = verifica('https://farmаcia-luna.example', demo); // "а" cirillica
-  assert.equal(e.stato, 'non-risulta');
+  assert.equal(e.stato, 'non-verificabile');
   assert.equal(e.nonAscii, true);
   assert.equal(e.sosiaDi, 'farmacia-luna.example');
   assert.equal(verifica('farrnacia-luna.example', demo).sosiaDi, 'farmacia-luna.example'); // rn → m
@@ -77,6 +95,11 @@ test('nessun sosia segnalato su domini non simulati (mai accuse a siti reali)', 
   const reale = { ...demo, domini: [...demo.domini, 'farmacia-prova.test'] };
   assert.equal(verifica('farmacia-prova.test.', reale).stato, 'risulta');
   assert.equal(verifica('farmacia-prov.test', reale).sosiaDi, null);
+});
+
+test('elenco demo: un dominio non simulato è sempre "non verificabile", mai "non risulta"', () => {
+  assert.equal(stato('qzx-veridino-prova.test'), 'non-verificabile');
+  assert.equal(stato('https://www.qzx-veridino-prova.co.uk/x'), 'non-verificabile');
 });
 
 test('dominio troppo diverso: nessun sosia', () => {
