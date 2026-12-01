@@ -1,6 +1,6 @@
 // VeriDino – avvio, percorsi (hash) ed eventi. Nessuna rete oltre al file dell'elenco locale.
 
-import { C } from './contenuti.js';
+import { C, t } from './contenuti.js';
 import { verifica } from './scudo.js';
 import { verificaAic } from './aic.js';
 import * as V from './viste.js';
@@ -13,7 +13,7 @@ let elenco = null;
 let indiceAic; // caricato solo quando serve (undefined = non ancora, null = errore)
 
 // Stato temporaneo in memoria (mai salvato: niente testo incollato, niente link).
-const stato = { selezionati: new Set(), rivelato: false, chiaveProva: '', esito: null, errore: '', valore: '', patto: null, messaggio: '', aic: { esito: null, errore: '' } };
+const stato = { selezionati: new Set(), rivelato: false, chiaveProva: '', esito: null, errore: '', valore: '', patto: null, messaggio: '', feedbackPunti: '', guardarobaMessaggio: '', aic: { esito: null, errore: '' } };
 
 async function caricaIndiceAic() {
   if (indiceAic !== undefined) return;
@@ -40,6 +40,7 @@ function nuovaProva(chiave) {
     stato.chiaveProva = chiave;
     stato.selezionati = new Set();
     stato.rivelato = false;
+    stato.feedbackPunti = '';
   }
 }
 
@@ -48,7 +49,7 @@ function vista() {
   const [r, a1, a2] = parti;
   switch (r) {
     case undefined:
-      return P.primoAccessoFatto() ? V.home(elenco, prefs, stato) : V.benvenuto();
+      return P.primoAccessoFatto() ? V.home(elenco, prefs, stato, P.caricaCollezione()) : V.benvenuto();
     case 'preferenze': {
       if (a1 === 'riepilogo') return V.preferenzaRiepilogo(prefs);
       const n = Number(a1);
@@ -56,12 +57,14 @@ function vista() {
       return V.impostazioni(prefs, stato.messaggio);
     }
     case 'verifica':
-      return V.scudo(elenco, prefs, stato);
+      return V.scudo(elenco, prefs, stato, { collezione: P.caricaCollezione() });
+    case 'guardaroba':
+      return V.guardaroba(P.caricaCollezione(), stato.guardarobaMessaggio);
     case 'impara': {
       const sc = a1 && V.scenarioPerId(a1);
-      if (!sc) return V.imparaElenco();
+      if (!sc) return V.imparaElenco(P.caricaCollezione());
       nuovaProva(`impara/${a1}`);
-      return V.prova(sc, stato.selezionati, prefs, { rivelato: stato.rivelato });
+      return V.prova(sc, stato.selezionati, prefs, { rivelato: stato.rivelato, feedbackPunti: stato.feedbackPunti, collezione: P.caricaCollezione() });
     }
     case 'patto':
       return V.patto(stato.patto ?? {});
@@ -69,14 +72,14 @@ function vista() {
       const ids = idsValidi(a1);
       if (!ids) return V.linkNonValido();
       const base = `#/allena/${ids.join(',')}`;
-      if (!a2) return V.allenaInizio(ids, base);
-      if (a2 === 'fine') return V.allenaFine(P.caricaAllenamento(ids.join(',')), stato.messaggio);
+      if (!a2) return V.allenaInizio(ids, base, P.caricaCollezione());
+      if (a2 === 'fine') return V.allenaFine(P.caricaAllenamento(ids.join(',')), stato.messaggio, P.caricaCollezione());
       const n = Number(a2);
       if (!(n >= 1 && n <= ids.length)) return V.linkNonValido();
       nuovaProva(`allena/${ids.join(',')}/${n}`);
       const avanti = n === ids.length ? `${base}/fine` : `${base}/${n + 1}`;
       return V.prova(V.scenarioPerId(ids[n - 1]), stato.selezionati, prefs,
-        { rivelato: stato.rivelato, n, tot: ids.length, avanti, fine: n === ids.length });
+        { rivelato: stato.rivelato, n, tot: ids.length, avanti, fine: n === ids.length, feedbackPunti: stato.feedbackPunti, collezione: P.caricaCollezione() });
     }
     case 'aic':
       return indiceAic === undefined ? { titolo: C.aic.titolo, html: '' } : V.aic(indiceAic, prefs, stato.aic);
@@ -163,10 +166,20 @@ app.addEventListener('click', (ev) => {
     case 'finito': {
       stato.rivelato = true;
       const m = stato.chiaveProva.match(/^allena\/([^/]+)\/(\d+)$/);
+      let idCorso = m ? m[1].split(',')[Number(m[2]) - 1] : stato.chiaveProva.match(/^impara\/([^/]+)$/)?.[1];
       if (m) {
         const sc = V.scenarioPerId(m[1].split(',')[Number(m[2]) - 1]);
         const indizi = sc.parti.filter((p) => p.indizio);
         P.salvaProva(m[1], Number(m[2]) - 1, indizi.filter((p) => stato.selezionati.has(p.id)).length, indizi.length);
+      }
+      const premio = idCorso ? P.registraLezione(idCorso) : null;
+      stato.feedbackPunti = '';
+      if (premio?.nuovoPunto) {
+        stato.feedbackPunti = C.guardaroba.puntoGuadagnato;
+        if (premio.nuovoAbito) {
+          const abito = C.guardaroba[premio.nuovoAbito];
+          stato.feedbackPunti += ` ${t(C.guardaroba.abitoSbloccato, { nome: abito.nome })}`;
+        }
       }
       disegna();
       break;
@@ -253,6 +266,11 @@ app.addEventListener('submit', (ev) => {
     disegna({ focus: false });
     app.querySelector('.esito')?.focus();
   }
+  if (form.dataset.azione === 'guardaroba') {
+    stato.guardarobaMessaggio = P.indossaAbito(form.elements.abito?.value) ? C.guardaroba.salvato : '';
+    disegna({ focus: false });
+    app.querySelector('[role="status"]')?.focus();
+  }
   if (form.dataset.azione === 'crea-patto') {
     const scelti = [...form.querySelectorAll('input[name="scenario"]:checked')].map((i) => i.value);
     if (scelti.length !== 3) {
@@ -268,6 +286,8 @@ app.addEventListener('submit', (ev) => {
 
 window.addEventListener('hashchange', () => {
   stato.aic = { esito: null, errore: '' };
+  stato.feedbackPunti = '';
+  stato.guardarobaMessaggio = '';
   if (location.hash.startsWith('#/aic') && indiceAic === undefined) caricaIndiceAic().then(() => disegna());
   Object.assign(stato, { esito: null, errore: '', valore: '' }); // uscendo dalla schermata il testo si cancella
   if (!location.hash.startsWith('#/patto')) stato.patto = null;

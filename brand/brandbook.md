@@ -37,6 +37,13 @@ Per il testo normale usare l’inchiostro profondo su sfondo crema o bianco e ve
 
 Le pose sono accompagnamento visivo. Il risultato deve dipendere dal confronto deterministico con l’elenco caricato e deve essere espresso dal testo fisso previsto nel file unico dei contenuti. La mascotte non approva un venditore e non segnala che un medicinale sia adatto o non adatto.
 
+## Allenamento, ricompense e movimento
+
+- Un punto corso viene assegnato una sola volta al completamento di ciascun esempio, qualunque sia la risposta. I punti non diminuiscono e non ci sono classifiche.
+- Gli abiti sono ricompense cosmetiche sbloccate a tappe. Non ci sono acquisti o valuta reale; i punti non vengono spesi.
+- La mascotte può fare un piccolo cenno gentile quando appare la spiegazione. L’animazione non segnala errore o successo e si disattiva con la preferenza di movimento ridotto o con l’impostazione del dispositivo.
+- Quando si sbaglia, il messaggio resta gentile e testuale. Nessun inciampo, caduta, scherno o animazione punitiva.
+
 Per ogni schermata di esito riutilizzare dal file unico dei contenuti i quattro disclaimer obbligatori, senza riscriverli o abbreviarli. In caso di copertura parziale usare l’esito di non verificabilità. L’esito di assenza è ammesso solo con elenco nazionale completo e autorizzato.
 
 ## Icone dei tre gesti

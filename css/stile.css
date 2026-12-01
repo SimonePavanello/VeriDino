@@ -210,6 +210,16 @@ fieldset.scelta legend + * { clear: both; }
 .stato { font-weight: 700; padding: .5rem .9rem; background: var(--tenue); border-radius: 10px; }
 .invito { margin-top: 2rem; }
 
+.progressione {
+  margin: 1rem 0; padding: 1rem 1.25rem;
+  background: var(--superficie); border: 1px solid var(--linea); border-left: 6px solid var(--acqua);
+  border-radius: var(--raggio); box-shadow: var(--ombra);
+}
+.progressione h2 { margin-top: 0; }
+.progressione p { margin: .25rem 0; font-weight: 600; }
+.progressione .bottone { width: 100%; margin-top: .75rem; }
+html[data-contrasto="alto"] .progressione { border: 3px solid #000; }
+
 /* ---------- Dati, esito, avvisi ---------- */
 .dati { margin: 1rem 0; padding: .75rem 1rem; background: var(--tenue); border-radius: 14px; }
 .dati h2 { font-size: .85rem; text-transform: uppercase; letter-spacing: .05em; color: var(--testo-2); margin: 0 0 .25rem; }
@@ -412,6 +422,30 @@ html[data-contrasto="alto"] button.parte[aria-pressed="true"] .parte-stato::befo
 .lezione-lista li.neutro { border-style: dashed; }
 .azioni-fondo { display: grid; gap: .25rem; margin-top: 1.5rem; }
 .azioni-fondo .bottone { width: 100%; margin: .25rem 0; }
+
+.feedback-corso { border-left: 6px solid var(--acqua); }
+.mascotte-lezione { transform-origin: 50% 70%; animation: cenno-curioso 480ms ease-out both; }
+@keyframes cenno-curioso {
+  0% { transform: translateY(0) rotate(0); }
+  45% { transform: translateY(-.2rem) rotate(2deg); }
+  100% { transform: translateY(0) rotate(0); }
+}
+html[data-movimento="ridotto"] .mascotte-lezione { animation: none; }
+@media (prefers-reduced-motion: reduce) { .mascotte-lezione { animation: none; } }
+
+.guardaroba-form { margin-top: 1rem; }
+.armadio { list-style: none; padding: 0; margin: .5rem 0; display: grid; gap: .75rem; }
+.abito .opzione { min-height: 7rem; margin: 0; padding: .75rem; cursor: pointer; }
+.abito .opzione > img { width: 4.5rem; height: 4.5rem; object-fit: contain; flex: none; }
+.abito .opzione > span { flex: 1 1 12rem; }
+.abito .opzione > span > span { display: block; }
+.abito.bloccato .opzione { cursor: default; border-style: dashed; }
+.abito.bloccato .stato-abito { flex: 1 1 100%; font-weight: 700; }
+.guardaroba-form > button { width: 100%; }
+html[data-contrasto="alto"] .abito .opzione { border: 2px solid #000; }
+html[data-contrasto="alto"] .abito.bloccato .opzione { border-style: dashed; }
+
+@media (prefers-reduced-motion: reduce) { .mascotte-lezione { animation: none; } }
 
 /* ---------- Carta stampabile ---------- */
 .carta { padding: 1.5rem 1.25rem; background: var(--superficie); border: 1px solid var(--linea); border-radius: 24px; box-shadow: var(--ombra); }

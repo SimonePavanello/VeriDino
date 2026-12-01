@@ -2,12 +2,14 @@
 // Nessun testo scritto qui: ogni stringa visibile arriva da contenuti.js.
 
 import { C, t, dataIt, REGISTRO_MINISTERO } from './contenuti.js';
+import { ABITI } from './preferenze.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const icona = (nome, classe = 'ic') => `<img class="${classe}" src="img/ic-${nome}.svg" alt="" aria-hidden="true" width="48" height="48">`;
 const paragrafi = (lista) => lista.map((p) => `<p>${esc(p)}</p>`).join('');
 
 export const scenarioPerId = (id) => C.scenari.find((s) => s.id === id);
+const immagineAbito = (collezione) => ABITI.find((a) => a.id === collezione?.indossato)?.immagine ?? ABITI[0].immagine;
 
 function ascolta(prefs) {
   if (prefs.audio !== 'si') return '';
@@ -71,8 +73,8 @@ function azioniPrincipali(tutte = false) {
   return cardAzioni(voci);
 }
 
-export function home(elenco, prefs, stato) {
-  return scudo(elenco, prefs, stato, { altri: true });
+export function home(elenco, prefs, stato, collezione) {
+  return scudo(elenco, prefs, stato, { altri: true, collezione });
 }
 
 /* ---------- Preferenze ---------- */
@@ -148,22 +150,22 @@ const linkRegistro = (testo, classe = '') =>
   `<a${classe ? ` class="${classe}"` : ''} href="${REGISTRO_MINISTERO}" target="_blank" rel="noopener">${esc(testo)}</a>`;
 
 /** Schermata del controllo: modulo (con eventuale errore vicino al campo) oppure esito. */
-export function scudo(elenco, prefs, { esito = null, errore = '', valore = '' } = {}, { altri = false } = {}) {
+export function scudo(elenco, prefs, { esito = null, errore = '', valore = '' } = {}, { altri = false, collezione = null } = {}) {
   const s = C.scudo;
   if (!elenco) {
     return { titolo: s.titolo, html: `<h1 tabindex="-1">${esc(s.titolo)}</h1>
       <p class="errore" role="alert">${esc(s.erroreDati)}</p><p>${linkRegistro(s.registroLink)}</p>` };
   }
-  if (esito) return { titolo: s.esitoTitolo, html: esitoScudo(esito, prefs) };
+  if (esito) return { titolo: s.esitoTitolo, html: esitoScudo(esito, prefs, collezione) };
 
   const percorsi = altri ? `<section aria-labelledby="altri-titolo">
       <h2 id="altri-titolo">${esc(s.altrePercorsi)}</h2>
-      ${cardAzioni([['aic', '#/aic'], ['impara', '#/impara'], ['patto', '#/patto'], ['carta', '#/carta'], ['impostazioni', '#/preferenze']])}
+      ${cardAzioni([['aic', '#/aic'], ['impara', '#/impara'], ['guardaroba', '#/guardaroba'], ['patto', '#/patto'], ['carta', '#/carta'], ['impostazioni', '#/preferenze']])}
     </section>` : '';
 
   return { titolo: s.titolo, html: `
     <div class="eroe">
-      <img class="mascotte-eroe" src="img/mascotte-elenco.webp" alt="" width="120" height="120">
+      <img class="mascotte-eroe" src="${esc(immagineAbito(collezione))}" alt="" width="120" height="120">
       <div>
         <h1 tabindex="-1">${esc(s.titolo)}</h1>
         <p class="sottotesto">${esc(s.istruzione)}</p>
@@ -187,7 +189,7 @@ export function scudo(elenco, prefs, { esito = null, errore = '', valore = '' } 
 }
 
 /** Esito: solo per "risulta", "non-risulta", "non-verificabile". Ordine fissato dal workflow. */
-export function esitoScudo(e, prefs = { audio: 'no' }) {
+export function esitoScudo(e, prefs = { audio: 'no' }, collezione = null) {
   const s = C.scudo;
   const M = C.significato;
   const fisso = t(C.esiti[e.stato], { data: dataIt(e.data) });
@@ -297,11 +299,22 @@ function contatore(n) {
   return t(n === 0 ? c.zero : n === 1 ? c.uno : c.piu, { n });
 }
 
-export function imparaElenco() {
+function progressiHtml(collezione = {}) {
+  const g = C.guardaroba;
+  return `<section class="progressione" aria-labelledby="progressi-titolo">
+    <h2 id="progressi-titolo">${esc(g.progressiTitolo)}</h2>
+    <p>${esc(t(g.punti, { n: collezione.punti ?? 0 }))}</p>
+    <p>${esc(t(g.lezioni, { n: collezione.completate?.length ?? 0 }))}</p>
+    <a class="bottone secondario" href="#/guardaroba">${esc(g.vai)}</a>
+  </section>`;
+}
+
+export function imparaElenco(collezione = {}) {
   const I = C.allenamento.impara;
   return { titolo: I.titolo, html: `
     <h1 tabindex="-1">${esc(I.titolo)}</h1>
     <p class="sottotesto">${esc(I.intro)}</p>
+    ${progressiHtml(collezione)}
     <section class="come" aria-labelledby="come-titolo">
       <h2 id="come-titolo">${esc(I.comeTitolo)}</h2>
       <ol class="passi">${I.passi.map((p) => `<li>${esc(p)}</li>`).join('')}</ol>
@@ -314,7 +327,7 @@ export function imparaElenco() {
 }
 
 /** Una prova: ricerca degli indizi oppure (rivelato) la lezione. */
-export function prova(sc, selezionati, prefs, { rivelato = false, n = null, tot = null, avanti = null, fine = false } = {}) {
+export function prova(sc, selezionati, prefs, { rivelato = false, n = null, tot = null, avanti = null, fine = false, feedbackPunti = '', collezione = null } = {}) {
   const a = C.allenamento;
   const intestazioneProva = n ? `<p class="passo">${esc(t(a.prova, { n, tot }))}</p>` : '';
   if (!rivelato) {
@@ -349,13 +362,14 @@ export function prova(sc, selezionati, prefs, { rivelato = false, n = null, tot 
     ${intestazioneProva}
     <section data-leggi>
       <div class="eroe">
-        <img class="mascotte-eroe" src="img/mascotte-spiega.webp" alt="${esc(L.altMascotte)}" width="120" height="120">
+        <img class="mascotte-eroe${prefs.movimento === 'ridotto' ? '' : ' mascotte-lezione'}" src="${esc(immagineAbito(collezione))}" alt="" width="120" height="120">
         <div>
           <h1 tabindex="-1">${esc(L.titolo)}</h1>
           <p class="etichetta-simulato">${esc(a.etichetta)}</p>
         </div>
       </div>
       <p class="lezione">${esc(sc.lezione)}</p>
+      ${feedbackPunti ? `<p role="status" class="stato feedback-corso">${esc(feedbackPunti)}</p>` : ''}
       <p class="gesto"><img src="${esc(gesto.icona)}" alt="" aria-hidden="true"><span><span class="piccolo">${esc(L.gesto)}</span>${esc(gesto.titolo)}</span></p>
       ${sfuggiti.length ? '' : `<p class="stato">${esc(L.tuttiTrovati)}</p>`}
       ${gruppo(L.trovato, visti, 'trovato')}
@@ -386,27 +400,56 @@ export function patto({ scelti = [], link = '', errore = '', messaggio = '' } = 
   return { titolo: P.titolo, html: `<h1 tabindex="-1">${esc(P.titolo)}</h1>${paragrafi(P.intro)}${corpo}` };
 }
 
-export function allenaInizio(ids, base) {
+export function allenaInizio(ids, base, collezione = null) {
   const I = C.allenamento.inizio;
   return { titolo: I.titolo, html: `
-    <img class="mascotte piccola" src="img/mascotte-spiega.webp" alt="" width="140" height="140">
+    <img class="mascotte piccola" src="${esc(immagineAbito(collezione))}" alt="" width="140" height="140">
     <h1 tabindex="-1">${esc(I.titolo)}</h1>
     <p class="etichetta-simulato">${esc(C.allenamento.etichetta)}</p>
     ${paragrafi(I.testo.map((p) => t(p, { tot: ids.length })))}
     <a class="bottone" href="${base}/1">${esc(I.via)}</a>` };
 }
 
-export function allenaFine(dati, messaggio = '') {
+export function allenaFine(dati, messaggio = '', collezione = {}) {
   const F = C.allenamento.fine;
   const [p1, , p3] = dati.prove ?? [];
   const misura = p1 && p3 ? `<p>${esc(t(F.misura, { a: p1.trovati, ta: p1.totali, b: p3.trovati, tb: p3.totali }))}</p>` : '';
   return { titolo: F.titolo, html: `
-    <img class="mascotte" src="img/mascotte-logo.webp" alt="" width="200" height="200">
+    <img class="mascotte" src="${esc(immagineAbito(collezione))}" alt="" width="200" height="200">
     <h1 tabindex="-1">${esc(F.titolo)}</h1>
     <p>${esc(F.testo)}</p>
+    ${progressiHtml(collezione)}
     ${misura}
     ${gesti()}
     <button type="button" data-azione="condividi" data-testo="${esc(F.messaggio)}" data-link="">${esc(F.avvisa)}</button>
+    <p role="status" class="stato">${esc(messaggio)}</p>` };
+}
+
+export function guardaroba(collezione, messaggio = '') {
+  const G = C.guardaroba;
+  const attuale = ABITI.find((a) => a.id === collezione.indossato) ?? ABITI[0];
+  const abiti = ABITI.map((abito) => {
+    const copy = G[abito.id];
+    const immagine = `<img src="${esc(abito.immagine)}" alt="" width="88" height="88">`;
+    const testo = `<span><strong>${esc(copy.nome)}</strong><span>${esc(copy.descrizione)}</span></span>`;
+    if (!collezione.sbloccati.includes(abito.id)) {
+      return `<li class="abito bloccato"><div class="opzione">${immagine}${testo}<span class="stato-abito">${esc(t(G.bloccato, { n: abito.soglia - collezione.punti }))}</span></div></li>`;
+    }
+    return `<li class="abito"><label class="opzione"><input type="radio" name="abito" value="${esc(abito.id)}" ${attuale.id === abito.id ? 'checked' : ''}>${immagine}${testo}</label></li>`;
+  }).join('');
+  return { titolo: G.titolo, html: `
+    <div class="eroe">
+      <img class="mascotte-eroe" src="${esc(attuale.immagine)}" alt="" width="120" height="120">
+      <div><h1 tabindex="-1">${esc(G.titolo)}</h1><p class="sottotesto">${esc(G.intro)}</p></div>
+    </div>
+    ${progressiHtml(collezione)}
+    <form class="guardaroba-form" data-azione="guardaroba">
+      <fieldset class="scelta">
+        <legend>${esc(G.scegli)}</legend>
+        <ul class="armadio">${abiti}</ul>
+      </fieldset>
+      <button type="submit">${esc(G.salva)}</button>
+    </form>
     <p role="status" class="stato">${esc(messaggio)}</p>` };
 }
 
