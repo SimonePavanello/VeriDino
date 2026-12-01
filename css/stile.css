@@ -287,6 +287,50 @@ html[data-contrasto="alto"] .esito-testa { background: #fff !important; }
 html[data-contrasto="alto"] .esito { border-top-color: #000 !important; }
 html[data-contrasto="alto"] .esito .guida { border-color: #000; }
 
+/* ---------- Card e icone ---------- */
+.ic { width: 1.6rem; height: 1.6rem; flex: none; }
+.griglia { list-style: none; padding: 0; margin: 1rem 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .75rem; }
+.griglia > li { display: flex; }
+.card {
+  flex: 1; display: flex; flex-direction: column; gap: .35rem; padding: 1rem;
+  background: var(--superficie); color: var(--testo); text-decoration: none;
+  border: 1px solid var(--linea); border-radius: var(--raggio); box-shadow: var(--ombra);
+  transition: transform var(--durata), box-shadow var(--durata), border-color var(--durata);
+}
+.card:hover { transform: translateY(-3px); border-color: var(--bordo-controllo); box-shadow: 0 2px 4px rgba(18,60,70,.08), 0 14px 30px rgba(18,60,70,.12); }
+.card strong { font-size: 1rem; line-height: 1.25; }
+.card span { color: var(--testo-2); font-size: .85rem; line-height: 1.4; }
+.ic-card { width: 3rem; height: 3rem; padding: .45rem; background: var(--tenue); border-radius: 14px; margin-bottom: .25rem; }
+html[data-contrasto="alto"] .card { border: 3px solid #000; }
+.card strong, .card span { overflow-wrap: normal; word-break: normal; hyphens: auto; }
+/* Telefono: card in riga (icona a sinistra), una per riga, senza parole spezzate. */
+@media (max-width: 30rem) {
+  .griglia { grid-template-columns: 1fr; gap: .6rem; }
+  .card { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: .9rem; row-gap: .1rem; align-items: center; padding: .85rem 1rem; }
+  .card .ic-card { grid-row: 1 / span 2; margin: 0; }
+  .card span { grid-column: 2; }
+}
+
+.righe-icona { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
+.righe-icona li { display: flex; gap: .6rem; align-items: flex-start; }
+.righe-icona .ic { width: 1.5rem; height: 1.5rem; margin-top: .1rem; }
+
+.griglia-avvisi { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .5rem; }
+.avvisi .griglia-avvisi li {
+  display: flex; flex-direction: column; gap: .35rem; padding: .75rem; font-weight: 700; font-size: .9rem; line-height: 1.35;
+  background: var(--tenue); border-radius: 14px;
+}
+.avvisi .griglia-avvisi li::before { content: none; }
+.griglia-avvisi .ic { width: 2rem; height: 2rem; }
+html[data-contrasto="alto"] .griglia-avvisi li { border: 2px solid #000; background: #fff; }
+
+.con-icona { display: flex; align-items: center; gap: .5rem; }
+.con-icona .ic { width: 1.5rem; height: 1.5rem; }
+.card-piatta { padding: 1rem; background: var(--superficie); border: 1px solid var(--linea); border-radius: 16px; }
+.simulato .tipo { display: inline-flex; align-items: center; gap: .4rem; }
+.simulato .tipo .ic { width: 1.4rem; height: 1.4rem; }
+.opzione .ic { width: 1.5rem; height: 1.5rem; }
+
 /* ---------- Allenamento ---------- */
 .etichetta-simulato {
   display: inline-block; margin: .25rem 0; padding: .15rem .7rem;

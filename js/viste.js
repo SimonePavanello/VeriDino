@@ -4,6 +4,7 @@
 import { C, t, dataIt, REGISTRO_MINISTERO } from './contenuti.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+export const icona = (nome, classe = 'ic') => `<img class="${classe}" src="img/ic-${nome}.svg" alt="" aria-hidden="true" width="48" height="48">`;
 const paragrafi = (lista) => lista.map((p) => `<p>${esc(p)}</p>`).join('');
 
 export const scenarioPerId = (id) => C.scenari.find((s) => s.id === id);
@@ -27,8 +28,16 @@ export function intestazione() {
 export function disclaimer() {
   return `<aside class="avvisi" aria-labelledby="avvisi-titolo">
     <h2 id="avvisi-titolo">${esc(C.disclaimerTitolo)}</h2>
-    <ul>${C.disclaimer.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>
+    <ul class="griglia-avvisi">${C.disclaimer.map((d, i) => `<li>${icona(C.disclaimerIcone[i])}<span>${esc(d)}</span></li>`).join('')}</ul>
   </aside>`;
+}
+
+/** Griglia di card d'azione con icona, titolo e breve testo. */
+function cardAzioni(voci) {
+  const a = C.home.azioni;
+  return `<ul class="griglia">${voci.map(([k, h]) => `
+    <li><a class="card" href="${h}" data-azione="primo-accesso">${icona(a[k].icona, 'ic ic-card')}<strong>${esc(a[k].titolo)}</strong><span>${esc(a[k].testo)}</span></a></li>`).join('')}
+  </ul>`;
 }
 
 function gesti() {
@@ -56,13 +65,10 @@ export function benvenuto() {
 }
 
 function azioniPrincipali(tutte = false) {
-  const a = C.home.azioni;
   const voci = [['verifica', '#/verifica'], ['impara', '#/impara']];
   if (tutte) voci.push(['patto', '#/patto'], ['carta', '#/carta']);
   voci.push(['impostazioni', '#/preferenze']);
-  return `<ul class="azioni">${voci.map(([k, h]) => `
-    <li><a class="scheda" href="${h}" data-azione="primo-accesso"><strong>${esc(a[k].titolo)}</strong><span>${esc(a[k].testo)}</span></a></li>`).join('')}
-  </ul>`;
+  return cardAzioni(voci);
 }
 
 export function home(elenco, prefs, stato) {
@@ -130,10 +136,10 @@ function datiElenco(elenco, id) {
   const s = C.scudo;
   return `<section class="dati" aria-labelledby="${id}">
       <h2 id="${id}">${esc(s.datiTitolo)}</h2>
-      <ul>
-        <li>${esc(t(s.fonte, { fonte: elenco.fonte }))}</li>
-        <li>${esc(t(s.data, { data: dataIt(elenco.data) }))}</li>
-        <li>${esc(s.copertura[elenco.copertura] ?? s.copertura.parziale)}</li>
+      <ul class="righe-icona">
+        <li>${icona('fonte')}<span>${esc(t(s.fonte, { fonte: elenco.fonte }))}</span></li>
+        <li>${icona('data')}<span>${esc(t(s.data, { data: dataIt(elenco.data) }))}</span></li>
+        <li>${icona('copertura')}<span>${esc(s.copertura[elenco.copertura] ?? s.copertura.parziale)}</span></li>
       </ul>
     </section>`;
 }
@@ -150,11 +156,9 @@ export function scudo(elenco, prefs, { esito = null, errore = '', valore = '' } 
   }
   if (esito) return { titolo: s.esitoTitolo, html: esitoScudo(esito, prefs) };
 
-  const a = C.home.azioni;
   const percorsi = altri ? `<section aria-labelledby="altri-titolo">
       <h2 id="altri-titolo">${esc(s.altrePercorsi)}</h2>
-      <ul class="altri">${[['aic', '#/aic'], ['impara', '#/impara'], ['patto', '#/patto'], ['carta', '#/carta'], ['impostazioni', '#/preferenze']]
-        .map(([k, h]) => `<li><a href="${h}">${esc(a[k].titolo)}</a></li>`).join('')}</ul>
+      ${cardAzioni([['aic', '#/aic'], ['impara', '#/impara'], ['patto', '#/patto'], ['carta', '#/carta'], ['impostazioni', '#/preferenze']])}
     </section>` : '';
 
   return { titolo: s.titolo, html: `
@@ -197,19 +201,19 @@ export function esitoScudo(e, prefs = { audio: 'no' }) {
       <p class="esito-testo">${testo}</p>
     </div>
     <div class="esito-corpo">
-      <section class="blocco" aria-labelledby="lettere-titolo">
-        <h2 id="lettere-titolo">${esc(M.lettereTitolo)}</h2>
+      <section class="blocco card-piatta" aria-labelledby="lettere-titolo">
+        <h2 id="lettere-titolo" class="con-icona">${icona('lettere')}${esc(M.lettereTitolo)}</h2>
         <p class="lettere" aria-hidden="true">${lettere}</p>
         <p>${esc(s.dominioControllato)} <span class="indirizzo">${esc(e.host)}</span></p>
         <p class="aiuto">${esc(M.lettereAiuto)}</p>
       </section>
-      <section class="blocco" aria-labelledby="significato-titolo">
-        <h2 id="significato-titolo">${esc(M.titolo)}</h2>
+      <section class="blocco card-piatta" aria-labelledby="significato-titolo">
+        <h2 id="significato-titolo" class="con-icona">${icona('significato')}${esc(M.titolo)}</h2>
         <p>${esc(M[e.stato])}</p>
       </section>
       ${datiElenco(e, 'esito-dati')}
       <section class="blocco" aria-labelledby="passi-titolo">
-        <h2 id="passi-titolo">${esc(M.passiTitolo)}</h2>
+        <h2 id="passi-titolo" class="con-icona">${icona('passi')}${esc(M.passiTitolo)}</h2>
         ${gesti()}
       </section>
       ${disclaimer()}
@@ -225,10 +229,10 @@ function datiAic(ind, id) {
   const A = C.aic;
   return `<section class="dati" aria-labelledby="${id}">
       <h2 id="${id}">${esc(A.datiTitolo)}</h2>
-      <ul>
-        <li>${esc(t(A.fonte, { fonte: ind.fonte }))}</li>
-        <li>${esc(t(A.data, { data: dataIt(ind.data) }))}</li>
-        <li>${esc(t(A.copertura, { n: Number(ind.confezioni).toLocaleString('it-IT') }))}</li>
+      <ul class="righe-icona">
+        <li>${icona('fonte')}<span>${esc(t(A.fonte, { fonte: ind.fonte }))}</span></li>
+        <li>${icona('data')}<span>${esc(t(A.data, { data: dataIt(ind.data) }))}</span></li>
+        <li>${icona('copertura')}<span>${esc(t(A.copertura, { n: Number(ind.confezioni).toLocaleString('it-IT') }))}</span></li>
       </ul>
     </section>`;
 }
@@ -278,7 +282,7 @@ function scenarioCornice(sc, selezionati) {
       <span class="parte-stato" aria-hidden="true">${esc(sel ? a.segnato : a.daSegnare)}</span></button></li>`;
   }).join('');
   return `<figure class="simulato tipo-${esc(sc.tipo)}">
-    <figcaption><span class="etichetta-simulato">${esc(a.etichetta)}</span><span class="tipo">${esc(a.tipi[sc.tipo])}</span></figcaption>
+    <figcaption><span class="etichetta-simulato">${esc(a.etichetta)}</span><span class="tipo">${icona(sc.tipo)}${esc(a.tipi[sc.tipo])}</span></figcaption>
     <ul class="parti">${parti}</ul>
   </figure>`;
 }
@@ -299,8 +303,8 @@ export function imparaElenco() {
       <a class="bottone" href="#/impara/${esc(C.scenari[0].id)}">${esc(I.inizia)}</a>
     </section>
     <h2>${esc(I.sceltaTitolo)}</h2>
-    <ul class="azioni">${C.scenari.map((s) => `
-      <li><a class="scheda" href="#/impara/${esc(s.id)}"><strong>${esc(s.titolo)}</strong><span>${esc(s.descrizione)}</span></a></li>`).join('')}
+    <ul class="griglia">${C.scenari.map((s) => `
+      <li><a class="card" href="#/impara/${esc(s.id)}">${icona(s.tipo, 'ic ic-card')}<strong>${esc(s.titolo)}</strong><span>${esc(s.descrizione)}</span></a></li>`).join('')}
     </ul>` };
 }
 
@@ -368,7 +372,7 @@ export function patto({ scelti = [], link = '', errore = '', messaggio = '' } = 
     <form class="modulo" data-azione="crea-patto" novalidate>
       <fieldset class="scelta" ${errore ? 'aria-describedby="patto-errore"' : ''}>
         <legend>${esc(P.legenda)}</legend>
-        ${C.scenari.map((s) => `<label class="opzione"><input type="checkbox" name="scenario" value="${esc(s.id)}" ${scelti.includes(s.id) ? 'checked' : ''}> ${esc(s.titolo)}</label>`).join('')}
+        ${C.scenari.map((s) => `<label class="opzione"><input type="checkbox" name="scenario" value="${esc(s.id)}" ${scelti.includes(s.id) ? 'checked' : ''}>${icona(s.tipo)} ${esc(s.titolo)}</label>`).join('')}
       </fieldset>
       <p role="status" class="stato" id="patto-contatore">${esc(t(P.contatore, { n: scelti.length }))}</p>
       ${errore ? `<p id="patto-errore" class="errore" role="alert">${esc(errore)}</p>` : ''}

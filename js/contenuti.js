@@ -33,6 +33,7 @@ export const C = {
     'Emergenza: 112',
   ],
   disclaimerTitolo: 'Da ricordare',
+  disclaimerIcone: ['info', 'elenco', 'chiedi', 'emergenza'],
 
   benvenuto: {
     titolo: 'Benvenuto in VeriDino',
@@ -50,12 +51,12 @@ export const C = {
     titolo: 'Cosa vuoi fare?',
     gestiTitolo: 'I 3 gesti',
     azioni: {
-      verifica: { titolo: 'Verifica un sito', testo: 'Incolla un link e confrontalo con l\'elenco caricato.' },
-      impara: { titolo: 'Impara con un esempio', testo: 'Prova un sito simulato e cerca gli elementi da verificare.' },
-      patto: { titolo: 'Prepara un allenamento per un familiare', testo: 'Scegli 3 esempi e mandali con un link.' },
-      aic: { titolo: 'Controlla un codice AIC', testo: 'Scopri se la confezione richiede la ricetta.' },
-      carta: { titolo: 'Carta dei 3 gesti', testo: 'Una carta a caratteri grandi da stampare.' },
-      impostazioni: { titolo: 'Impostazioni di lettura', testo: 'Testo, contrasto, movimento e audio.' },
+      verifica: { icona: 'sito', titolo: 'Verifica un sito', testo: 'Incolla un link e confrontalo con l\'elenco caricato.' },
+      impara: { icona: 'impara', titolo: 'Impara con un esempio', testo: 'Prova un sito simulato e cerca gli elementi da verificare.' },
+      patto: { icona: 'patto', titolo: 'Prepara un allenamento per un familiare', testo: 'Scegli 3 esempi e mandali con un link.' },
+      aic: { icona: 'aic', titolo: 'Controlla un codice AIC', testo: 'Scopri se la confezione richiede la ricetta.' },
+      carta: { icona: 'carta', titolo: 'Carta dei 3 gesti', testo: 'Una carta a caratteri grandi da stampare.' },
+      impostazioni: { icona: 'lettura', titolo: 'Impostazioni di lettura', testo: 'Testo, contrasto, movimento e audio.' },
     },
   },
 
