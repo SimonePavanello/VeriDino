@@ -164,7 +164,15 @@ export const C = {
     etichetta: 'Allenamento di famiglia – sito simulato',
     impara: {
       titolo: 'Impara con un esempio',
-      intro: 'Scegli un esempio simulato. Tocca le parti che secondo te sono da verificare.',
+      intro: 'Ti mostriamo un sito o un messaggio inventato. Tu cerchi cosa controllare. Poi ti spieghiamo.',
+      comeTitolo: 'Come funziona',
+      passi: [
+        'Guarda l\'esempio: è simulato, nessun sito è vero.',
+        'Tocca le parti che ti sembrano da verificare.',
+        'Scopri cosa guardare e perché.',
+      ],
+      sceltaTitolo: 'Oppure scegli un esempio',
+      inizia: 'Inizia dal primo esempio',
     },
     patto: {
       titolo: 'Prepara un allenamento per un familiare',
@@ -193,18 +201,24 @@ export const C = {
       via: 'Inizia la prima prova',
     },
     prova: 'Prova {n} di {tot}',
-    istruzione: 'Tocca le parti da verificare. Toccale di nuovo per togliere il segno.',
+    domanda: 'Cosa controlleresti prima di fidarti?',
+    istruzione: 'Tocca le parti che ti sembrano da verificare. Puoi toccarle di nuovo per togliere il segno.',
+    tipi: { sito: 'Una pagina di un sito', post: 'Un post sui social', messaggio: 'Un messaggio sul telefono' },
+    daSegnare: 'Tocca per segnare',
     segnato: 'Segnato da verificare',
-    finito: 'Ho finito di guardare',
+    contatore: { zero: 'Non hai ancora segnato niente.', uno: 'Hai segnato 1 parte.', piu: 'Hai segnato {n} parti.' },
+    finito: 'Mostrami cosa guardare',
     lezione: {
       titolo: 'Ecco cosa guardiamo insieme',
       trovato: 'Hai visto questo',
       sfuggito: 'Ti è sfuggito questo, eccolo',
-      ok: 'Questa parte non era un indizio',
+      ok: 'Queste parti non erano indizi',
+      tuttiTrovati: 'Hai visto tutti gli elementi da verificare.',
       gesto: 'Il gesto da ricordare',
       prossima: 'Vai alla prova successiva',
       fine: 'Concludi l\'allenamento',
-      altro: 'Prova un altro esempio',
+      altro: 'Prova il prossimo esempio',
+      elenco: 'Torna agli esempi',
       altMascotte: 'Dinosauro medico indica una scheda con forme semplici',
     },
     fine: {
@@ -222,6 +236,7 @@ export const C = {
   scenari: [
     {
       id: 'logo',
+      descrizione: 'Un sito mostra il logo UE. Ma porta davvero al Ministero?',
       titolo: 'Il logo copiato',
       tipo: 'sito',
       gesto: 'apri',
@@ -235,6 +250,7 @@ export const C = {
     },
     {
       id: 'sosia',
+      descrizione: 'Un sito che sembra quello di una farmacia che conosci.',
       titolo: 'Il sito sosia',
       tipo: 'sito',
       gesto: 'confronta',
@@ -248,6 +264,7 @@ export const C = {
     },
     {
       id: 'ricetta',
+      descrizione: 'Un sito propone un medicinale senza ricetta.',
       titolo: 'Il medicinale senza ricetta',
       tipo: 'sito',
       gesto: 'cerca',
@@ -261,6 +278,7 @@ export const C = {
     },
     {
       id: 'social',
+      descrizione: 'Un post sui social che mette fretta.',
       titolo: 'Il post con fretta',
       tipo: 'post',
       gesto: 'cerca',
@@ -274,6 +292,7 @@ export const C = {
     },
     {
       id: 'messaggio',
+      descrizione: 'Un messaggio che non aspettavi.',
       titolo: 'Il messaggio privato',
       tipo: 'messaggio',
       gesto: 'confronta',
@@ -287,6 +306,7 @@ export const C = {
     },
     {
       id: 'carenze',
+      descrizione: 'Un sito promette un medicinale che non trovi.',
       titolo: 'Non lo trovi in farmacia?',
       tipo: 'sito',
       gesto: 'apri',

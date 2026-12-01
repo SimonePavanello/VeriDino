@@ -248,30 +248,38 @@ export function esitoAic(e, prefs = { audio: 'no' }) {
 
 /* ---------- Allenamento ---------- */
 
-function scenarioCornice(sc, selezionati, rivelato) {
+function scenarioCornice(sc, selezionati) {
   const a = C.allenamento;
   const parti = sc.parti.map((p) => {
     const sel = selezionati.has(p.id);
-    if (rivelato) {
-      const classe = p.indizio ? (sel ? 'trovato' : 'sfuggito') : 'neutro';
-      return `<li class="parte ${classe}"><span>${esc(p.testo)}</span></li>`;
-    }
     return `<li><button type="button" class="parte" data-azione="segna" data-parte="${esc(p.id)}" aria-pressed="${sel}">
-      <span>${esc(p.testo)}</span>${sel ? `<span class="segno">${esc(a.segnato)}</span>` : ''}</button></li>`;
+      <span class="parte-testo">${esc(p.testo)}</span>
+      <span class="parte-stato" aria-hidden="true">${esc(sel ? a.segnato : a.daSegnare)}</span></button></li>`;
   }).join('');
   return `<figure class="simulato tipo-${esc(sc.tipo)}">
-    <figcaption class="etichetta-simulato">${esc(a.etichetta)}</figcaption>
+    <figcaption><span class="etichetta-simulato">${esc(a.etichetta)}</span><span class="tipo">${esc(a.tipi[sc.tipo])}</span></figcaption>
     <ul class="parti">${parti}</ul>
   </figure>`;
 }
 
+function contatore(n) {
+  const c = C.allenamento.contatore;
+  return t(n === 0 ? c.zero : n === 1 ? c.uno : c.piu, { n });
+}
+
 export function imparaElenco() {
-  const a = C.allenamento;
-  return { titolo: a.impara.titolo, html: `
-    <h1 tabindex="-1">${esc(a.impara.titolo)}</h1>
-    <p>${esc(a.impara.intro)}</p>
+  const I = C.allenamento.impara;
+  return { titolo: I.titolo, html: `
+    <h1 tabindex="-1">${esc(I.titolo)}</h1>
+    <p class="sottotesto">${esc(I.intro)}</p>
+    <section class="come" aria-labelledby="come-titolo">
+      <h2 id="come-titolo">${esc(I.comeTitolo)}</h2>
+      <ol class="passi">${I.passi.map((p) => `<li>${esc(p)}</li>`).join('')}</ol>
+      <a class="bottone" href="#/impara/${esc(C.scenari[0].id)}">${esc(I.inizia)}</a>
+    </section>
+    <h2>${esc(I.sceltaTitolo)}</h2>
     <ul class="azioni">${C.scenari.map((s) => `
-      <li><a class="scheda" href="#/impara/${esc(s.id)}"><strong>${esc(s.titolo)}</strong></a></li>`).join('')}
+      <li><a class="scheda" href="#/impara/${esc(s.id)}"><strong>${esc(s.titolo)}</strong><span>${esc(s.descrizione)}</span></a></li>`).join('')}
     </ul>` };
 }
 
@@ -281,34 +289,51 @@ export function prova(sc, selezionati, prefs, { rivelato = false, n = null, tot 
   const intestazioneProva = n ? `<p class="passo">${esc(t(a.prova, { n, tot }))}</p>` : '';
   if (!rivelato) {
     return { titolo: sc.titolo, html: `
-      ${intestazioneProva}
-      <h1 tabindex="-1">${esc(sc.titolo)}</h1>
-      <p>${esc(a.istruzione)}</p>
-      ${scenarioCornice(sc, selezionati, false)}
+      ${intestazioneProva || `<p class="passo">${esc(sc.titolo)}</p>`}
+      <h1 tabindex="-1">${esc(a.domanda)}</h1>
+      <p class="sottotesto">${esc(a.istruzione)}</p>
+      ${scenarioCornice(sc, selezionati)}
+      <p role="status" class="contatore">${esc(contatore(selezionati.size))}</p>
       <button type="button" data-azione="finito">${esc(a.finito)}</button>` };
   }
   const L = a.lezione;
   const gesto = C.gesti.find((g) => g.id === sc.gesto);
-  const lista = sc.parti.map((p) => {
-    const titolo = p.indizio ? (selezionati.has(p.id) ? L.trovato : L.sfuggito) : L.ok;
-    return `<li class="${p.indizio ? 'indizio' : 'neutro'}"><strong>${esc(titolo)}:</strong> ${esc(p.testo)}<br>${esc(p.spiegazione)}</li>`;
-  }).join('');
-  const prossimo = avanti
-    ? `<a class="bottone" href="${avanti}">${esc(fine ? L.fine : L.prossima)}</a>`
-    : `<a class="bottone" href="#/impara">${esc(L.altro)}</a>`;
+  const gruppo = (titolo, parti, classe) => parti.length ? `
+      <h2>${esc(titolo)}</h2>
+      <ul class="lezione-lista">${parti.map((p) => `<li class="${classe}"><strong>${esc(p.testo)}</strong><span>${esc(p.spiegazione)}</span></li>`).join('')}</ul>` : '';
+  const indizi = sc.parti.filter((p) => p.indizio);
+  const visti = indizi.filter((p) => selezionati.has(p.id));
+  const sfuggiti = indizi.filter((p) => !selezionati.has(p.id));
+
+  let azioni;
+  if (avanti) {
+    azioni = `<a class="bottone" href="${avanti}">${esc(fine ? L.fine : L.prossima)}</a>`;
+  } else {
+    const i = C.scenari.indexOf(sc);
+    const succ = C.scenari[i + 1];
+    azioni = succ
+      ? `<a class="bottone" href="#/impara/${esc(succ.id)}">${esc(L.altro)}</a><a class="bottone secondario" href="#/impara">${esc(L.elenco)}</a>`
+      : `<a class="bottone" href="#/impara">${esc(L.elenco)}</a>`;
+  }
   return { titolo: L.titolo, html: `
     ${intestazioneProva}
-    <h1 tabindex="-1">${esc(L.titolo)}</h1>
     <section data-leggi>
-      <img class="mascotte piccola" src="img/mascotte-spiega.webp" alt="${esc(L.altMascotte)}" width="140" height="140">
-      ${scenarioCornice(sc, selezionati, true)}
-      <ul class="lezione-lista">${lista}</ul>
+      <div class="eroe">
+        <img class="mascotte-eroe" src="img/mascotte-spiega.webp" alt="${esc(L.altMascotte)}" width="120" height="120">
+        <div>
+          <h1 tabindex="-1">${esc(L.titolo)}</h1>
+          <p class="etichetta-simulato">${esc(a.etichetta)}</p>
+        </div>
+      </div>
       <p class="lezione">${esc(sc.lezione)}</p>
-      <h2>${esc(L.gesto)}</h2>
-      <p class="gesto"><img src="${esc(gesto.icona)}" alt="" aria-hidden="true"> ${esc(gesto.titolo)}</p>
+      <p class="gesto"><img src="${esc(gesto.icona)}" alt="" aria-hidden="true"><span><span class="piccolo">${esc(L.gesto)}</span>${esc(gesto.titolo)}</span></p>
+      ${sfuggiti.length ? '' : `<p class="stato">${esc(L.tuttiTrovati)}</p>`}
+      ${gruppo(L.trovato, visti, 'trovato')}
+      ${gruppo(L.sfuggito, sfuggiti, 'sfuggito')}
+      ${gruppo(L.ok, sc.parti.filter((p) => !p.indizio), 'neutro')}
     </section>
     ${ascolta(prefs)}
-    ${prossimo}` };
+    <div class="azioni-fondo">${azioni}</div>` };
 }
 
 export function patto({ scelti = [], link = '', errore = '', messaggio = '' } = {}) {

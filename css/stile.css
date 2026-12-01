@@ -239,39 +239,63 @@ fieldset.scelta legend + * { clear: both; }
   background: var(--cerotto); border-radius: 999px;
 }
 html[data-contrasto="alto"] .etichetta-simulato { background: #fff; border: 2px solid #000; }
+
+.come { padding: 1.25rem; background: var(--superficie); border: 1px solid var(--linea); border-radius: var(--raggio); box-shadow: var(--ombra); }
+.come h2 { margin-top: 0; }
+.passi { list-style: none; padding: 0; counter-reset: passo; display: grid; gap: .6rem; margin: 0 0 .5rem; }
+.passi li { counter-increment: passo; display: flex; gap: .75rem; align-items: flex-start; }
+.passi li::before {
+  content: counter(passo); flex: none; display: grid; place-items: center;
+  width: 2rem; height: 2rem; border-radius: 50%; font-weight: 800; font-size: .9rem;
+  color: var(--su-primario); background: var(--primario);
+}
+.come .bottone { width: 100%; }
+
 .simulato {
   margin: 1rem 0; padding: 0; overflow: hidden;
   background: var(--superficie); border: 1px solid var(--linea); border-radius: 24px; box-shadow: var(--ombra);
 }
 .simulato figcaption {
-  display: block; margin: 0; padding: .5rem 1rem; border-radius: 0;
-  background: var(--cerotto); text-align: center;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem .75rem;
+  padding: .6rem 1rem; background: var(--tenue); border-bottom: 1px solid var(--linea);
 }
+.simulato .tipo { font-size: .9rem; font-weight: 600; color: var(--testo-2); }
 .parti { list-style: none; padding: 1rem; margin: 0; display: grid; gap: .6rem; }
 button.parte {
-  display: block; width: 100%; margin: 0; padding: .85rem 1rem; text-align: left; font-weight: 600;
-  color: var(--testo); background: var(--sfondo);
-  border: 2px solid var(--linea); border-radius: 16px;
+  display: flex; flex-direction: column; align-items: flex-start; gap: .4rem;
+  width: 100%; margin: 0; padding: .85rem 1rem; text-align: left; font-weight: 600;
+  color: var(--testo); background: var(--superficie);
+  border: 2px solid var(--bordo-controllo); border-radius: 16px;
 }
-button.parte:hover { box-shadow: none; border-color: var(--bordo-controllo); }
-button.parte[aria-pressed="true"] { border-color: var(--primario); background: var(--superficie); box-shadow: inset 6px 0 0 var(--corallo); }
-html[data-contrasto="alto"] button.parte[aria-pressed="true"] { border-width: 4px; box-shadow: inset 6px 0 0 #000; }
-.segno {
-  display: table; margin-top: .5rem; padding: .05rem .6rem;
-  font-size: .85rem; font-weight: 800; color: var(--su-primario); background: var(--primario); border-radius: 999px;
+button.parte:hover { box-shadow: none; background: var(--tenue); }
+.parte-stato {
+  display: inline-flex; align-items: center; gap: .4rem; font-size: .85rem; font-weight: 700; color: var(--testo-2);
 }
-li.parte { padding: .75rem 1rem; border: 2px solid var(--linea); border-radius: 16px; }
-li.parte.trovato, li.parte.sfuggito { border-color: var(--primario); box-shadow: inset 6px 0 0 var(--corallo); }
-li.parte.neutro { color: var(--testo-2); border-style: dashed; }
-.lezione-lista { list-style: none; padding: 0; display: grid; gap: .6rem; }
-.lezione-lista li { padding: .75rem 1rem; background: var(--superficie); border: 1px solid var(--linea); border-radius: 16px; }
-.lezione-lista li.neutro { color: var(--testo-2); }
+.parte-stato::before {
+  content: ""; width: 1.1rem; height: 1.1rem; border-radius: 50%; border: 2px solid currentColor; flex: none;
+}
+button.parte[aria-pressed="true"] { border-color: var(--primario); border-width: 3px; background: var(--tenue); }
+button.parte[aria-pressed="true"] .parte-stato { color: var(--testo); }
+button.parte[aria-pressed="true"] .parte-stato::before { background: var(--corallo); border-color: var(--primario); box-shadow: inset 0 0 0 2px var(--superficie); }
+html[data-contrasto="alto"] button.parte[aria-pressed="true"] .parte-stato::before { background: #000; }
+.contatore { color: var(--testo-2); font-weight: 600; margin: .5rem 0 0; }
+
 .lezione {
-  font-weight: 700; font-size: 1.1rem; margin: 1.25rem 0;
-  padding: 1rem 1.25rem; background: var(--tenue); border-radius: 18px; border-left: 6px solid var(--acqua);
+  font-weight: 700; font-size: 1.1rem; margin: .5rem 0 1rem;
+  padding: 1rem 1.25rem; background: var(--superficie); border-radius: 18px;
+  border: 1px solid var(--linea); border-left: 6px solid var(--acqua); box-shadow: var(--ombra);
 }
-.gesto { display: flex; align-items: center; gap: .75rem; font-weight: 700; }
-.gesto img { width: 2.5rem; height: 2.5rem; padding: .35rem; background: var(--tenue); border-radius: 12px; }
+.gesto { display: flex; align-items: center; gap: .75rem; font-weight: 700; margin: 1rem 0; }
+.gesto img { width: 2.75rem; height: 2.75rem; padding: .4rem; background: var(--tenue); border-radius: 12px; flex: none; }
+.piccolo { display: block; font-size: .85rem; font-weight: 600; color: var(--testo-2); }
+.lezione-lista { list-style: none; padding: 0; display: grid; gap: .6rem; margin: 0; }
+.lezione-lista li { display: grid; gap: .2rem; padding: .85rem 1rem; background: var(--superficie); border: 1px solid var(--linea); border-radius: 16px; }
+.lezione-lista li span { color: var(--testo-2); font-size: .95rem; }
+.lezione-lista li.trovato, .lezione-lista li.sfuggito { border: 2px solid var(--primario); }
+.lezione-lista li.sfuggito { border-left: 6px solid var(--corallo); }
+.lezione-lista li.neutro { border-style: dashed; }
+.azioni-fondo { display: grid; gap: .25rem; margin-top: 1.5rem; }
+.azioni-fondo .bottone { width: 100%; margin: .25rem 0; }
 
 /* ---------- Carta stampabile ---------- */
 .carta { padding: 1.5rem 1.25rem; background: var(--superficie); border: 1px solid var(--linea); border-radius: 24px; box-shadow: var(--ombra); }
