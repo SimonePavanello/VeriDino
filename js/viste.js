@@ -327,13 +327,15 @@ function contatore(n) {
   return t(n === 0 ? c.zero : n === 1 ? c.uno : c.piu, { n });
 }
 
-function progressiHtml(collezione = {}) {
+function progressiHtml(collezione = {}, { link = true } = {}) {
   const g = C.guardaroba;
+  const punti = collezione.punti ?? 0;
+  const lezioni = collezione.completate?.length ?? 0;
   return `<section class="progressione" aria-labelledby="progressi-titolo">
-    <h2 id="progressi-titolo">${esc(g.progressiTitolo)}</h2>
-    <p>${esc(t(g.punti, { n: collezione.punti ?? 0 }))}</p>
-    <p>${esc(t(g.lezioni, { n: collezione.completate?.length ?? 0 }))}</p>
-    <a class="bottone secondario" href="#/guardaroba">${esc(g.vai)}</a>
+    <h2 id="progressi-titolo" class="visivamente-nascosto">${esc(g.progressiTitolo)}</h2>
+    <p class="chip">${icona('impara')}${esc(punti === 1 ? g.punto : t(g.punti, { n: punti }))}</p>
+    <p class="chip">${icona('passi')}${esc(lezioni === 1 ? g.lezione : t(g.lezioni, { n: lezioni }))}</p>
+    ${link ? `<a class="chip chip-link" href="#/guardaroba">${icona('guardaroba')}${esc(g.vai)}</a>` : ''}
   </section>`;
 }
 
@@ -459,27 +461,28 @@ export function guardaroba(collezione, messaggio = '') {
   const attuale = ABITI.find((a) => a.id === collezione.indossato) ?? ABITI[0];
   const abiti = ABITI.map((abito) => {
     const copy = G[abito.id];
-    const immagine = `<img src="${esc(abito.immagine)}" alt="" width="88" height="88">`;
-    const testo = `<span><strong>${esc(copy.nome)}</strong><span>${esc(copy.descrizione)}</span></span>`;
+    const img = `<img src="${esc(abito.immagine)}" alt="" width="96" height="96">`;
     if (!collezione.sbloccati.includes(abito.id)) {
-      return `<li class="abito bloccato"><div class="opzione">${immagine}${testo}<span class="stato-abito">${esc(t(G.bloccato, { n: abito.soglia - collezione.punti }))}</span></div></li>`;
+      const n = abito.soglia - collezione.punti;
+      return `<li class="abito bloccato"><div class="abito-card">${img}<strong>${esc(copy.nome)}</strong><span class="stato-abito">${icona('info')}${esc(n === 1 ? G.bloccatoUno : t(G.bloccato, { n }))}</span></div></li>`;
     }
-    return `<li class="abito"><label class="opzione"><input type="radio" name="abito" value="${esc(abito.id)}" ${attuale.id === abito.id ? 'checked' : ''}>${immagine}${testo}</label></li>`;
+    const su = attuale.id === abito.id;
+    return `<li class="abito"><label class="abito-card"><input type="radio" name="abito" value="${esc(abito.id)}" ${su ? 'checked' : ''}>${img}<strong>${esc(copy.nome)}</strong><span>${esc(su ? G.indossato : copy.descrizione)}</span></label></li>`;
   }).join('');
   return { titolo: G.titolo, html: `
-    <div class="eroe">
-      <img class="mascotte-eroe" src="${esc(attuale.immagine)}" alt="" width="120" height="120">
+    <div class="eroe eroe-compatto">
+      <img class="mascotte-eroe" src="${esc(attuale.immagine)}" alt="${esc(G.altMascotte)}" width="96" height="96">
       <div><h1 tabindex="-1">${esc(G.titolo)}</h1><p class="sottotesto">${esc(G.intro)}</p></div>
     </div>
-    ${progressiHtml(collezione)}
+    ${progressiHtml(collezione, { link: false })}
     <form class="guardaroba-form" data-azione="guardaroba">
-      <fieldset class="scelta">
+      <fieldset class="scelta-piatta">
         <legend>${esc(G.scegli)}</legend>
         <ul class="armadio">${abiti}</ul>
       </fieldset>
-      <button type="submit">${esc(G.salva)}</button>
-    </form>
-    <p role="status" class="stato">${esc(messaggio)}</p>` };
+      <p role="status" class="stato">${esc(messaggio)}</p>
+      <div class="azioni-fisse"><button type="submit">${esc(G.salva)}</button></div>
+    </form>` };
 }
 
 export function linkNonValido() {
