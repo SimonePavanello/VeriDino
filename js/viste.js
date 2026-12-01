@@ -17,9 +17,8 @@ export function intestazione() {
   return `
   <a class="salta" href="#contenuto">${esc(C.app.saltaAlContenuto)}</a>
   <header class="testata">
-    <a class="marchio" href="#/">${esc(C.app.nome)}</a>
+    <a class="marchio" href="#/"><img src="img/mascotte-logo.webp" alt="" width="40" height="40">${esc(C.app.nome)}</a>
     <nav aria-label="${esc(C.nav.navigazione)}">
-      <a href="#/">${esc(C.nav.inizio)}</a>
       <a href="#/preferenze"><img src="img/gesto-lettura.svg" alt="" aria-hidden="true" class="icona-piccola">${esc(C.nav.impostazioni)}</a>
     </nav>
   </header>`;
@@ -159,16 +158,21 @@ export function scudo(elenco, prefs, { esito = null, errore = '', valore = '' } 
     </section>` : '';
 
   return { titolo: s.titolo, html: `
-    <h1 tabindex="-1">${esc(s.titolo)}</h1>
-    <p>${esc(s.istruzione)}</p>
-    <p>${esc(s.limite)}</p>
-    <form class="modulo" data-azione="verifica" novalidate>
+    <div class="eroe">
+      <img class="mascotte-eroe" src="img/mascotte-elenco.webp" alt="" width="120" height="120">
+      <div>
+        <h1 tabindex="-1">${esc(s.titolo)}</h1>
+        <p class="sottotesto">${esc(s.istruzione)}</p>
+      </div>
+    </div>
+    <form class="modulo scheda-modulo" data-azione="verifica" novalidate>
       <label for="link">${esc(s.etichetta)}</label>
       <input id="link" name="link" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"
         ${errore ? 'aria-invalid="true" aria-describedby="link-errore"' : ''} value="${esc(valore)}">
       ${errore ? `<p id="link-errore" class="errore">${esc(errore)}</p>` : ''}
       ${datiElenco(elenco, 'dati-titolo')}
-      <button type="submit">${esc(s.bottone)}</button>
+      <button type="submit" class="pieno">${esc(s.bottone)}</button>
+      <p class="nota">${esc(s.limite)}</p>
     </form>
     ${percorsi}` };
 }
