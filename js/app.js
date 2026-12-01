@@ -205,6 +205,11 @@ app.addEventListener('click', (ev) => {
       disegna({ focus: false });
       stato.messaggio = '';
       break;
+    case 'esempio-aic': {
+      const campo = app.querySelector('#codice');
+      if (campo) { campo.value = el.dataset.valore; campo.form.requestSubmit(); }
+      break;
+    }
     case 'esempio': {
       const campo = app.querySelector('#link');
       if (campo) { campo.value = el.dataset.valore; campo.form.requestSubmit(); }

@@ -265,6 +265,11 @@ export function aic(indice, prefs, { esito = null, errore = '' } = {}) {
       <input id="codice" name="codice" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="20"
         ${errore ? 'aria-invalid="true" aria-describedby="codice-errore"' : ''}>
       ${errore ? `<p id="codice-errore" class="errore">${esc(errore)}</p>` : ''}
+      <div class="esempi" role="group" aria-labelledby="esempi-aic-titolo">
+        <p id="esempi-aic-titolo" class="esempi-titolo">${esc(A.esempiTitolo)}</p>
+        ${A.esempi.map((x) => `<button type="button" class="esempio" data-azione="esempio-aic" data-valore="${esc(x.valore)}">
+          ${icona('aic')}<span><strong class="indirizzo">${esc(x.valore)}</strong><span>${esc(x.etichetta)}</span></span></button>`).join('')}
+      </div>
       ${datiAic(indice, 'aic-dati')}
       <button type="submit">${esc(A.bottone)}</button>
     </form>

@@ -181,6 +181,13 @@ export const C = {
     formato: 'Servono 9 cifre, senza lettere né spazi.',
     erroreDati: 'Non riesco a caricare i dati AIFA. Riprova più tardi.',
     nuova: 'Controlla un altro codice',
+    // Codici per la demo: un tocco compila il campo e avvia il controllo. Mostriamo solo il codice.
+    esempiTitolo: 'Prova un codice di esempio',
+    esempi: [
+      { valore: '001328020', etichetta: 'Confezione con ricetta' },
+      { valore: '000367045', etichetta: 'Confezione senza ricetta' },
+      { valore: '999999999', etichetta: 'Codice non presente nei dati' },
+    ],
     verificaSito: 'Verifica un sito',
     altMascotte: 'Dinosauro medico consulta un foglio su una cartelletta',
   },
