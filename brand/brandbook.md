@@ -34,6 +34,7 @@ Per il testo normale usare l’inchiostro profondo su sfondo crema o bianco e ve
 | `assets/mascotte-spiega.png` | Spiegazione di un indizio o accompagnamento del quiz | Dinosauro medico indica una scheda con forme semplici |
 | `assets/mascotte-elenco.png` | Accompagnamento neutro a un riscontro basato sull’elenco | Dinosauro medico consulta un foglio su una cartelletta |
 | `assets/mascotte-non-verificabile.png` | Accompagnamento a dati insufficienti o copertura parziale | Dinosauro medico mostra un foglio e apre una mano |
+| `img/favicon.png` | Icona scheda e preferiti | Primo piano del dinosauro medico su fondo verde acqua chiaro |
 
 Le pose sono accompagnamento visivo. Il risultato deve dipendere dal confronto deterministico con l’elenco caricato e deve essere espresso dal testo fisso previsto nel file unico dei contenuti. La mascotte non approva un venditore e non segnala che un medicinale sia adatto o non adatto.
 
