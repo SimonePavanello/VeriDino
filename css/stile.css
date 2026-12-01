@@ -318,6 +318,69 @@ html[data-contrasto="alto"] .esito .guida { border-color: #000; }
 .ic-card { width: 3rem; height: 3rem; padding: .45rem; background: var(--tenue); border-radius: 14px; margin-bottom: .25rem; }
 html[data-contrasto="alto"] .card { border: 3px solid #000; }
 .card strong, .card span { overflow-wrap: normal; word-break: normal; hyphens: auto; }
+
+/* Hub iniziale: tre funzioni come reparti collegati da linee di orientamento. */
+main:has(.home-hub) { max-width: 76rem; }
+.home-hub { text-align: center; }
+.home-hub h1 { margin-top: .5rem; }
+.hub-intro { max-width: 42rem; margin: 0 auto 1rem; color: var(--testo-2); }
+.hub-mappa { position: relative; display: grid; grid-template-columns: minmax(12rem, 1fr) minmax(18rem, 1.15fr) minmax(12rem, 1fr); grid-template-rows: minmax(13rem, auto) minmax(10rem, auto); align-items: center; gap: .5rem 1rem; min-height: 31rem; isolation: isolate; }
+.hub-linee { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; overflow: visible; }
+.hub-linee .tubo path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.hub-linee .bordo-tubo { stroke: #fffdf8; stroke-width: 17; }
+.hub-linee .colore-tubo { stroke-width: 10; }
+.hub-linee .riflesso-tubo { stroke: rgba(255,255,255,.72); stroke-width: 2; }
+.hub-linee .tubo-verifica .colore-tubo { stroke: #258d82; }
+.hub-linee .tubo-aic .colore-tubo { stroke: #e87963; }
+.hub-linee .tubo-impara .colore-tubo { stroke: #c28a24; }
+.hub-linee .raccordo { fill: #fffdf8; stroke-width: 8; }
+.hub-linee .tubo-verifica .raccordo { stroke: #258d82; }
+.hub-linee .tubo-aic .raccordo { stroke: #e87963; }
+.hub-linee .tubo-impara .raccordo { stroke: #c28a24; }
+.hub-linee .snodo { fill: #fffdf8; stroke: #123c46; stroke-width: 8; }
+.hub-card { justify-self: center; align-self: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .35rem; width: min(100%, 15rem); min-height: 13rem; padding: 1rem; text-decoration: none; color: var(--testo); background: var(--superficie); border: 2px solid var(--bordo-controllo); border-radius: 50%; box-shadow: var(--ombra); text-align: center; transition: transform var(--durata), box-shadow var(--durata); }
+.hub-card:hover { transform: translateY(-3px); box-shadow: 0 5px 18px rgba(18,60,70,.15); }
+.hub-card strong { line-height: 1.2; }
+.hub-card > span:last-child { color: var(--testo-2); font-size: .82rem; line-height: 1.3; }
+.hub-icona { display: grid; place-items: center; width: 6rem; height: 6rem; background: var(--tenue); border-radius: 50%; }
+.ic-hub { width: 6rem; height: 6rem; object-fit: contain; }
+.hub-verifica { grid-column: 1; grid-row: 1; }
+.hub-aic { grid-column: 3; grid-row: 1; }
+.hub-impara { grid-column: 2; grid-row: 2; }
+.hub-mascotte { grid-column: 2; grid-row: 1; z-index: 1; align-self: end; pointer-events: none; }
+.hub-mascotte img { display: block; width: min(100%, 23rem); max-height: 27rem; object-fit: contain; margin: 0 auto; }
+.hub-altri { max-width: 58rem; margin: 1rem auto 0; padding-top: .25rem; border-top: 1px solid var(--linea); }
+.hub-altri h2 { text-align: center; }
+html[data-contrasto="alto"] .hub-card { border: 3px solid #000; }
+html[data-contrasto="alto"] .hub-linee .tubo path { stroke: #000; }
+html[data-contrasto="alto"] .hub-linee .raccordo,
+html[data-contrasto="alto"] .hub-linee .snodo { fill: #fff; stroke: #000; }
+@media (max-width: 44rem) {
+  .hub-mappa { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto auto; min-height: 0; gap: .7rem; }
+  .hub-linee { display: block; opacity: .85; }
+  .hub-mascotte { grid-column: 1 / -1; grid-row: 1; align-self: center; }
+  .hub-mascotte img { max-height: 19rem; width: min(100%, 19rem); }
+  .hub-verifica { grid-column: 1; grid-row: 2; }
+  .hub-aic { grid-column: 2; grid-row: 2; }
+  .hub-impara { grid-column: 1 / -1; grid-row: 3; }
+  .hub-card { width: 100%; min-height: 10rem; border-radius: 1.25rem; }
+}
+@media (max-width: 28rem) {
+  .hub-mappa { grid-template-columns: 1fr; }
+  .hub-linee { display: none; }
+  .hub-mappa::before { content: ""; position: absolute; z-index: 0; left: .55rem; top: 2rem; bottom: 2rem; width: .65rem; border: 3px solid #fffdf8; border-radius: 999px; background: linear-gradient(#258d82 0 33%, #e87963 33% 66%, #c28a24 66%); box-shadow: 0 0 0 1px #8a9690; }
+  .hub-verifica, .hub-aic, .hub-impara { grid-column: 1; }
+  .hub-verifica { grid-row: 1; }
+  .hub-aic { grid-row: 2; }
+  .hub-impara { grid-row: 3; }
+  .hub-mascotte { grid-row: 4; }
+  .hub-card { position: relative; z-index: 1; display: grid; grid-template-columns: 3.2rem 1fr; grid-template-rows: auto auto; text-align: left; min-height: 6rem; border-radius: 1.25rem; margin-left: .45rem; width: calc(100% - .45rem); }
+  .hub-verifica { border-left: 7px solid #258d82; }
+  .hub-aic { border-left: 7px solid #e87963; }
+  .hub-impara { border-left: 7px solid #c28a24; }
+  .hub-icona { grid-row: 1 / span 2; width: 4.5rem; height: 4.5rem; }
+  .ic-hub { width: 4.5rem; height: 4.5rem; }
+}
 /* Telefono: card in riga (icona a sinistra), una per riga, senza parole spezzate. */
 @media (max-width: 30rem) {
   .griglia { grid-template-columns: 1fr; gap: .6rem; }

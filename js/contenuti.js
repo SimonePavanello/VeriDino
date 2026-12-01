@@ -56,12 +56,15 @@ export const C = {
 
   home: {
     titolo: 'Cosa vuoi fare?',
+    intro: 'Scegli una funzione per iniziare.',
+    mascotteAlt: 'Dinosauro medico in farmacia: osserva una confezione anonima con la lente e usa una lavagna.',
+    collegamentiTitolo: 'Altri strumenti',
     gestiTitolo: 'I 3 gesti',
     azioni: {
-      verifica: { icona: 'sito', titolo: 'Verifica un sito', testo: 'Incolla un link e controllalo.' },
-      impara: { icona: 'impara', titolo: 'Impara con un esempio', testo: 'Allenati con un sito inventato.' },
+      verifica: { icona: 'sito', iconaHub: 'img/mascotte-funzione-sito.png', titolo: 'Verifica un sito', testo: 'Incolla un link e controllalo.' },
+      impara: { icona: 'impara', iconaHub: 'img/mascotte-funzione-impara.png', titolo: 'Impara con un esempio', testo: 'Allenati con un sito inventato.' },
       patto: { icona: 'patto', titolo: 'Prepara un allenamento per un familiare', testo: '3 esempi da mandare con un link.' },
-      aic: { icona: 'aic', titolo: 'Controlla un codice AIC', testo: 'Serve la ricetta?' },
+      aic: { icona: 'aic', iconaHub: 'img/mascotte-funzione-aic.png', titolo: 'Controlla un codice AIC', testo: 'Serve la ricetta?' },
       guardaroba: { icona: 'guardaroba', titolo: 'Vesti il tuo dinosauro', testo: 'Sblocca abiti con le lezioni.' },
       carta: { icona: 'carta', titolo: 'Carta dei 3 gesti', testo: 'Da stampare, a caratteri grandi.' },
       impostazioni: { icona: 'lettura', titolo: 'Impostazioni di lettura', testo: 'Testo, contrasto, audio.' },

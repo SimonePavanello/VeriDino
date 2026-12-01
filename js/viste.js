@@ -84,7 +84,37 @@ function azioniPrincipali(tutte = false) {
 }
 
 export function home(elenco, prefs, stato, collezione) {
-  return scudo(elenco, prefs, stato, { altri: true, collezione });
+  const h = C.home;
+  const voci = [
+    ['verifica', '#/verifica', 'hub-verifica'],
+    ['aic', '#/aic', 'hub-aic'],
+    ['impara', '#/impara', 'hub-impara'],
+  ];
+  return { titolo: h.titolo, html: `
+    <section class="home-hub" aria-labelledby="hub-titolo">
+      <h1 id="hub-titolo" tabindex="-1">${esc(h.titolo)}</h1>
+      <p class="hub-intro">${esc(h.intro)}</p>
+      <div class="hub-mappa">
+        <svg class="hub-linee" viewBox="0 0 1000 540" preserveAspectRatio="none" aria-hidden="true">
+          <g class="tubo tubo-verifica"><path class="bordo-tubo" d="M500 260 H430 C365 260 355 125 205 125"/><path class="colore-tubo" d="M500 260 H430 C365 260 355 125 205 125"/><path class="riflesso-tubo" d="M500 256 H430 C369 256 359 121 205 121"/></g>
+          <g class="tubo tubo-aic"><path class="bordo-tubo" d="M500 260 H570 C635 260 645 125 795 125"/><path class="colore-tubo" d="M500 260 H570 C635 260 645 125 795 125"/><path class="riflesso-tubo" d="M500 256 H570 C631 256 641 121 795 121"/></g>
+          <g class="tubo tubo-impara"><path class="bordo-tubo" d="M500 260 V465"/><path class="colore-tubo" d="M500 260 V465"/><path class="riflesso-tubo" d="M496 260 V465"/></g>
+          <circle class="raccordo" cx="205" cy="125" r="13"/><circle class="raccordo" cx="795" cy="125" r="13"/><circle class="raccordo" cx="500" cy="465" r="13"/>
+          <circle class="snodo" cx="500" cy="260" r="18"/>
+        </svg>
+        ${voci.map(([k, href, cls]) => `<a class="hub-card ${cls}" href="${href}" data-azione="primo-accesso">
+          <span class="hub-icona"><img class="ic ic-hub" src="${esc(C.home.azioni[k].iconaHub)}" alt="" aria-hidden="true" width="64" height="64"></span>
+          <strong>${esc(C.home.azioni[k].titolo)}</strong><span>${esc(C.home.azioni[k].testo)}</span>
+        </a>`).join('')}
+        <div class="hub-mascotte">
+          <img src="img/mascotte-home.png" alt="${esc(h.mascotteAlt)}" width="720" height="720">
+        </div>
+      </div>
+    </section>
+    <section class="hub-altri" aria-labelledby="hub-altri-titolo">
+      <h2 id="hub-altri-titolo">${esc(h.collegamentiTitolo)}</h2>
+      ${cardAzioni([['guardaroba', '#/guardaroba'], ['patto', '#/patto'], ['carta', '#/carta']])}
+    </section>` };
 }
 
 /* ---------- Preferenze ---------- */
