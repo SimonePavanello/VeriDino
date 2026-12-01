@@ -39,6 +39,10 @@ Esegui il test anti-regole. Deve verificare:
 Una persona che non ha scritto i testi rilegge poi tutto riga per riga.
 # Progetto: VeriDino (team Universo 7)
 
+## Workflow e accessibilità
+- Segui il workflow del primo accesso e le preferenze accessibili descritte in [`.kiro/steering/workflow-primo-accesso.md`](.kiro/steering/workflow-primo-accesso.md).
+- Il documento integra queste regole, non le sostituisce: in caso di conflitto prevalgono i vincoli dell’hackathon riportati qui.
+
 Repo: https://github.com/SimonePavanello/VeriDino. Licenza: PolyForm Noncommercial 1.0.0.
 
 ## Decisioni del 1/12
