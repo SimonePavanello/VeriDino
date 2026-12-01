@@ -401,7 +401,7 @@ export function prova(sc, selezionati, prefs, { rivelato = false, n = null, tot 
       <p class="sottotesto">${esc(a.istruzione)}</p>
       ${scenarioCornice(sc, selezionati)}
       <p role="status" class="contatore">${esc(contatore(selezionati.size))}</p>
-      <button type="button" data-azione="finito">${esc(a.finito)}</button>` };
+      ${barraAzioni({ audio: 'no' }, `<button type="button" data-azione="finito">${esc(a.finito)}</button>`)}` };
   }
   const L = a.lezione;
   const gesto = C.gesti.find((g) => g.id === sc.gesto);

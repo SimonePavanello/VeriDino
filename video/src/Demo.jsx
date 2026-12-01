@@ -4,15 +4,15 @@ import { AbsoluteFill, Img, Sequence, interpolate, spring, staticFile, useCurren
 const K = { ink: '#123C46', acqua: '#16877F', verde: '#B9D879', crema: '#FFF9EF', corallo: '#EF8068', cerotto: '#F2C36B', tenue: '#F5EFE4', ambra: '#FCEBC4', acquaChiaro: '#DDF0EC' };
 const FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif';
 
-const entra = (f, ritardo = 0, fps = 30) => spring({ frame: f - ritardo, fps, config: { damping: 18, mass: .7 } });
+const entra = (f, ritardo = 0, fps = 30) => spring({ frame: f - ritardo, fps, config: { damping: 20, mass: .5 } });
 
 function Sfondo({ tinta = K.crema }) {
   const f = useCurrentFrame();
   const x = Math.sin(f / 60) * 40;
   return (
     <AbsoluteFill style={{ background: tinta }}>
-      <div style={{ position: 'absolute', width: 900, height: 900, borderRadius: '50%', right: -250 + x, top: -300, background: K.verde, opacity: .25 }} />
-      <div style={{ position: 'absolute', width: 600, height: 600, borderRadius: '50%', left: -200, bottom: -260 - x, background: K.cerotto, opacity: .22 }} />
+      <div style={{ position: 'absolute', width: 900, height: 900, borderRadius: '50%', right: -250 + x, top: -300, background: K.verde, opacity: .16 }} />
+      <div style={{ position: 'absolute', width: 600, height: 600, borderRadius: '50%', left: -200, bottom: -260 - x, background: K.cerotto, opacity: .14 }} />
     </AbsoluteFill>
   );
 }
@@ -85,7 +85,7 @@ function Problema() {
         <span style={{ fontSize: 300, fontWeight: 900, lineHeight: 1 }}>{n}%</span>
         <span style={{ fontSize: 56, fontWeight: 800, lineHeight: 1.15, maxWidth: 900, opacity: entra(f, 20) }}>degli annunci illeciti di medicinali viene riconosciuto.</span>
       </div>
-      <div style={{ position: 'relative', fontSize: 30, color: '#3E5C63', opacity: entra(f, 35), marginTop: 20 }}>Fonte: AIFA / progetto CAPSULE, gennaio 2024.</div>
+      <div style={{ position: 'relative', fontSize: 30, color: K.ink, opacity: entra(f, 35), marginTop: 20 }}>Fonte: AIFA / progetto CAPSULE, gennaio 2024.</div>
       <div style={{ position: 'relative', fontSize: 44, fontWeight: 700, opacity: entra(f, 70), marginTop: 60 }}>
         Chi è meno esperto online è il più esposto. Spesso sono i nostri nonni.
       </div>
@@ -188,6 +188,6 @@ export function Demo() {
 
 function Dissolvenza({ durata, children }) {
   const f = useCurrentFrame();
-  const o = interpolate(f, [0, 10, durata - 10, durata], [0, 1, 1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const o = interpolate(f, [0, 6, durata - 6, durata], [0, 1, 1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   return <AbsoluteFill style={{ opacity: o }}>{children}</AbsoluteFill>;
 }
